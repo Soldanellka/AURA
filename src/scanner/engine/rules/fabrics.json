@@ -1,0 +1,73 @@
+{
+  "$comment": "Fabric rules. Ported 1:1 from prototype/index.html (FIB, parseFabric, analyseFab). Fibres are matched top to bottom (first match wins), so specific names must stay above generic ones (organic cotton above cotton, merino above wool, recycled polyester above polyester). Missing fibre props count as false. `oneOf` = the first matching rule wins (else-if chain).",
+  "groups": {
+    "type": ["Sensitive skin", "Eczema", "I sweat a lot", "I feel cold"],
+    "allergy": ["Wool", "Latex"],
+    "pref": ["Natural fibres", "Vegan", "Sustainable", "Easy care"]
+  },
+  "fibres": [
+    { "id": "ocotton", "pattern": "(organic cotton|bio cotton|organick[áa] bavlna)", "props": { "veg": true, "br": true, "eco": true } },
+    { "id": "cotton", "pattern": "(cotton|bavln|baumwolle|coton)", "props": { "veg": true, "br": true } },
+    { "id": "linen", "pattern": "(linen|flax|ľan|\\blan\\b|leinen)", "props": { "veg": true, "br": true, "eco": true, "care": true } },
+    { "id": "silk", "pattern": "(silk|hodv[áa]b|seide)", "props": { "br": true, "care": true } },
+    { "id": "merino", "pattern": "(merino)", "props": { "warm": true, "wool": true, "soft": true, "care": true } },
+    { "id": "cash", "pattern": "(cashmere|ka[šs]m[íi]r|alpaca|mohair|angora)", "props": { "warm": true, "wool": true, "soft": true, "care": true } },
+    { "id": "wool", "pattern": "(wool|vlna|wolle|laine)", "props": { "warm": true, "wool": true, "care": true } },
+    { "id": "lyocell", "pattern": "(lyocell|tencel)", "props": { "veg": true, "br": true, "eco": true, "gentle": true } },
+    { "id": "modal", "pattern": "(modal)", "props": { "veg": true, "br": true, "gentle": true } },
+    { "id": "visc", "pattern": "(viscose|rayon|visk[óo]za)", "props": { "veg": true, "br": true, "care": true } },
+    { "id": "rpes", "pattern": "(recycled polyester|rpet)", "props": { "syn": true, "veg": true, "eco": true, "easy": true } },
+    { "id": "pes", "pattern": "(polyester|\\bpes\\b)", "props": { "syn": true, "veg": true, "easy": true } },
+    { "id": "pa", "pattern": "(polyamide|nylon|\\bpa\\b)", "props": { "syn": true, "veg": true, "easy": true } },
+    { "id": "acr", "pattern": "(acrylic|akryl|acryl)", "props": { "syn": true, "veg": true, "pill": true } },
+    { "id": "ea", "pattern": "(elastane|spandex|lycra|elast[aá]n)", "props": { "syn": true, "veg": true, "stretch": true } },
+    { "id": "lea", "pattern": "(leather|ko[žz]a|leder)", "props": { "care": true } },
+    { "id": "latex", "pattern": "(latex|natural rubber|kau[čc]uk)", "props": { "veg": true, "latex": true } }
+  ],
+  "metrics": {
+    "synthetic": { "syn": true, "stretch": false },
+    "breathable": { "br": true }
+  },
+  "fibreRules": [
+    {
+      "oneOf": [
+        { "id": "woolAllergySoft", "fibre": { "wool": true, "soft": true }, "when": ["allergy:Wool"], "kind": "bad", "weight": 40, "reason": "woolAllergySoft" },
+        { "id": "woolAllergy", "fibre": { "wool": true }, "when": ["allergy:Wool"], "kind": "bad", "weight": 40, "reason": "woolAllergy" },
+        { "id": "woolItch", "fibre": { "wool": true, "soft": false }, "when": ["type:Sensitive skin", "type:Eczema"], "kind": "warn", "weight": 15, "reason": "woolItch" }
+      ]
+    },
+    { "id": "latexAllergy", "fibre": { "latex": true }, "when": ["allergy:Latex"], "kind": "bad", "weight": 45, "reason": "latexAllergy" },
+    { "id": "notVegan", "fibre": { "veg": false }, "when": ["pref:Vegan"], "kind": "bad", "weight": 25, "reason": "notVegan" },
+    { "id": "gentle", "fibre": { "gentle": true }, "when": ["type:Sensitive skin", "type:Eczema"], "kind": "good", "weight": 0, "reason": "gentle" },
+    {
+      "oneOf": [
+        { "id": "organicCotton", "fibreIds": ["ocotton"], "kind": "good", "weight": 0, "reason": "organicCotton" },
+        { "id": "cotton", "fibreIds": ["cotton"], "kind": "good", "weight": 0, "reason": "cotton" }
+      ]
+    },
+    { "id": "linen", "fibreIds": ["linen"], "kind": "good", "weight": 0, "reason": "linen" },
+    { "id": "silk", "fibreIds": ["silk"], "kind": "good", "weight": 0, "reason": "silk" },
+    { "id": "warm", "fibre": { "warm": true }, "when": ["type:I feel cold"], "kind": "good", "weight": 0, "reason": "warm" },
+    { "id": "pilling", "fibre": { "pill": true }, "kind": "warn", "weight": 10, "reason": "pilling" },
+    {
+      "oneOf": [
+        { "id": "stretchLow", "fibre": { "stretch": true }, "maxPct": 6, "kind": "good", "weight": 0, "reason": "stretchLow" },
+        { "id": "stretchHigh", "fibre": { "stretch": true }, "kind": "warn", "weight": 6, "reason": "stretchHigh" }
+      ]
+    },
+    { "id": "virginSynthetic", "fibre": { "syn": true, "eco": false, "stretch": false }, "when": ["pref:Sustainable"], "kind": "warn", "weight": 10, "reason": "virginSynthetic" },
+    { "id": "sustainable", "fibre": { "eco": true }, "when": ["pref:Sustainable"], "kind": "good", "weight": 0, "reason": "sustainable" },
+    { "id": "care", "fibre": { "care": true }, "when": ["pref:Easy care"], "kind": "warn", "weight": 6, "reason": "care.{fibre}" }
+  ],
+  "aggregateRules": [
+    {
+      "oneOf": [
+        { "id": "syntheticSweat", "metric": "synthetic", "gte": 50, "when": ["type:I sweat a lot"], "subject": "synthetic", "kind": "bad", "weight": 30, "reason": "syntheticSweat" },
+        { "id": "syntheticSensitive", "metric": "synthetic", "gte": 50, "when": ["type:Sensitive skin", "type:Eczema"], "subject": "synthetic", "kind": "warn", "weight": 15, "reason": "syntheticSensitive" }
+      ]
+    },
+    { "id": "syntheticNatural", "metric": "synthetic", "gt": 30, "when": ["pref:Natural fibres"], "subject": "synthetic", "kind": "warn", "weight": 12, "reason": "syntheticNatural" },
+    { "id": "breathable", "metric": "breathable", "gte": 70, "when": ["type:I sweat a lot"], "subject": "breathable", "kind": "good", "weight": 0, "reason": "breathable" },
+    { "id": "easyCare", "metric": "synthetic", "gte": 50, "when": ["pref:Easy care"], "subject": "easyCare", "kind": "good", "weight": 0, "reason": "easyCare" }
+  ]
+}

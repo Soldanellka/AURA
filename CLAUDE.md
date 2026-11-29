@@ -21,11 +21,18 @@ Používateľka vidí oblečenie na sebe, nie na modelke, a dozvie sa, či jej v
 7. API kľúče len v `.env` / secrets, nikdy v repozitári. `.env.example` udržiavaj aktuálny.
 8. Dizajn drž podľa prototypu: farby a typografia sú v `PRODUCT_SPEC.md`, sekcia Dizajn.
 
-## Príkazy (doplň po založení projektu)
+## Príkazy
 - inštalácia: `npm install`
-- spustenie: `npx expo start`
+- spustenie: `npx expo start` (web: `npm run web`)
 - testy: `npm test`
 - lint: `npm run lint`
+- typecheck: `npm run typecheck`
+- Expo balíky pridávaj cez `npx expo install <balík>` (vyberie verziu kompatibilnú s SDK). Pozri aj `AGENTS.md`.
+
+## Štruktúra (Expo SDK 58)
+- `src/app/` – routy Expo Router (SDK 58 má routy v `src/app`, nie v `app/`). Beauty Scanner je `src/app/(tabs)/scanner.tsx`, podstránka Home bez vlastného tabu.
+- `src/scanner/engine/` – engine skenera, pravidlá v `rules/*.json`, testy v `__tests__/`. Test `parity.test.ts` spúšťa pôvodný kód skenera z `prototype/index.html` a porovnáva výsledky. Prototyp preto nemazať a jeho skener meniť len spolu s enginom.
+- `src/design/` – tokeny a základné komponenty, `src/features/<feature>/` – obrazovky, `src/lib/i18n/` – `en.json`, `sk.json`.
 
 ## Súvisiaci projekt
 Skener v AURA funguje rovnako ako skener mačacieho krmiva v aplikácii **Čistá miska**
