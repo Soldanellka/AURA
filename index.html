@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F6F3">
+<title>AURA — Not on the model. On you.</title>
+<style>
+:root{
+  --bg:#F8F6F3; --primary:#2B203B; --secondary:#7D5BA6; --accent:#D6C3A5; --text:#222222;
+  --muted:#6F6A75; --hair:rgba(43,32,59,.09); --cream:#F1ECE5;
+  --glass:rgba(255,255,255,.58); --glass-hi:rgba(255,255,255,.82);
+  --sh-1:0 1px 2px rgba(43,32,59,.04),0 4px 14px rgba(43,32,59,.05);
+  --sh-2:0 2px 4px rgba(43,32,59,.04),0 18px 40px -18px rgba(43,32,59,.28);
+  --sh-3:0 40px 100px -30px rgba(43,32,59,.45);
+  --serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display","Cormorant Garamond","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;
+  background:
+    radial-gradient(1000px 700px at 12% 8%,rgba(125,91,166,.10),transparent 60%),
+    radial-gradient(900px 700px at 92% 92%,rgba(214,195,165,.32),transparent 60%),
+    var(--bg);
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--secondary);outline-offset:3px;border-radius:12px}
+
+/* ---------------- stage ---------------- */
+.stage{display:flex;align-items:center;gap:84px;padding:40px 32px}
+.pitch{max-width:340px}
+.pitch .wordmark{font-family:var(--serif);font-size:84px;letter-spacing:.28em;font-weight:400;color:var(--primary);line-height:.9;margin-right:-.28em}
+.pitch .line{width:56px;height:1px;background:var(--accent);margin:28px 0}
+.pitch h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:34px;line-height:1.12;color:var(--primary)}
+.pitch p{margin-top:20px;font-size:14px;line-height:1.75;color:var(--muted)}
+.pitch .badges{display:flex;gap:10px;margin-top:28px}
+.pitch .badges{flex-wrap:wrap}.pitch .badges span{white-space:nowrap;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--hair);border-radius:30px;color:var(--primary);background:var(--glass-hi)}
+
+/* ---------------- device ---------------- */
+.device{width:402px;height:868px;border-radius:62px;padding:11px;flex-shrink:0;position:relative;
+  background:linear-gradient(150deg,#2a2233,#0f0c13 45%,#2b2434);box-shadow:var(--sh-3),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.screen{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;overflow:clip;background:var(--bg);isolation:isolate}
+.screen .orb{position:absolute;border-radius:50%;filter:blur(60px);z-index:-1;pointer-events:none;transition:transform 1.2s var(--ease)}
+.orb.a{width:300px;height:300px;background:rgba(125,91,166,.16);top:-110px;right:-120px}
+.orb.b{width:300px;height:300px;background:rgba(214,195,165,.40);bottom:60px;left:-150px}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:60}
+.status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 38px;font-size:15px;font-weight:600;color:var(--primary);z-index:55}
+.status .r{display:flex;gap:6px;align-items:center}
+
+/* ---------------- views ---------------- */
+.views{position:absolute;inset:0;overflow:hidden;overflow:clip}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:62px 24px 128px;scrollbar-width:none;
+  opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .5s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.view::-webkit-scrollbar{display:none}
+.view.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--ease),transform .6s var(--ease),visibility 0s}
+.view.back{transform:translateX(-24px)}
+.view.active .in{animation:in .8s var(--ease) both}
+.view.active .in:nth-child(2){animation-delay:.06s}.view.active .in:nth-child(3){animation-delay:.12s}
+.view.active .in:nth-child(4){animation-delay:.18s}.view.active .in:nth-child(5){animation-delay:.24s}
+.view.active .in:nth-child(6){animation-delay:.30s}.view.active .in:nth-child(7){animation-delay:.36s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------------- type & primitives ---------------- */
+.kicker{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--secondary)}
+.display{font-family:var(--serif);font-weight:400;color:var(--primary);font-size:40px;line-height:1.02;letter-spacing:-.01em}
+.display em{font-style:italic}
+.title{font-family:var(--serif);font-weight:400;color:var(--primary);font-size:26px;line-height:1.1}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.card{background:var(--glass);border:1px solid rgba(255,255,255,.75);border-radius:26px;box-shadow:var(--sh-2);
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.sec{margin-top:30px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.more{font-size:12px;font-weight:600;color:var(--secondary);letter-spacing:.02em}
+.btn{position:relative;overflow:hidden;width:100%;height:60px;border-radius:32px;margin-top:22px;
+  display:flex;align-items:center;justify-content:center;gap:12px;font-size:15px;font-weight:600;letter-spacing:.03em;color:#fff;
+  background:linear-gradient(180deg,#3a2d4d,var(--primary));box-shadow:0 18px 34px -14px rgba(43,32,59,.7),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(214,195,165,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform 1.1s var(--ease)}
+.btn:hover{box-shadow:0 22px 40px -14px rgba(43,32,59,.8),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn:hover::before{transform:translateX(120%)}
+.btn:active{transform:scale(.985)}
+.btn .gold{color:var(--accent)}
+.btn[disabled]{cursor:progress}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--accent);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------------- HOME ---------------- */
+.brandbar{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--serif);font-size:30px;letter-spacing:.34em;color:var(--primary);margin-right:-.34em}
+.bell{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass-hi);box-shadow:var(--sh-1);position:relative;color:var(--primary)}
+.bell i{position:absolute;top:11px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--secondary);border:1.5px solid #fff}
+.hero{position:relative;margin-top:18px;height:330px;border-radius:30px;overflow:hidden;box-shadow:var(--sh-2);cursor:pointer;
+  background:linear-gradient(170deg,#efe7dd 0%,#e3d6c6 60%,#d8c8b4 100%)}
+.hero .fig{position:absolute;bottom:0;left:50%;transform:translateX(-50%);transition:transform 1.2s var(--ease)}
+.hero:hover .fig{transform:translateX(-50%) scale(1.02)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.hero.has img{opacity:1}
+.hero .veil{position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(0deg,rgba(43,32,59,.78),rgba(43,32,59,0))}
+.hero .copy{position:absolute;left:22px;right:22px;bottom:20px;color:#fff}
+.hero .copy .k{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.hero .copy h1{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;margin-top:8px}
+.hero .copy h1 em{font-style:italic}
+.hero .upl{position:absolute;top:16px;right:16px;font-size:11px;font-weight:600;letter-spacing:.06em;padding:8px 12px;border-radius:20px;color:var(--primary);
+  background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;gap:6px;align-items:center}
+.greet{margin-top:28px}
+.greet .small{margin-bottom:6px}
+.occ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.occ{height:96px;border-radius:22px;background:var(--glass-hi);border:1px solid var(--hair);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:14px;text-align:left;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .4s,border-color .4s,color .4s;box-shadow:var(--sh-1)}
+.occ .e{font-size:20px;filter:grayscale(1) contrast(1.1);opacity:.75;transition:filter .4s,opacity .4s}
+.occ b{font-size:13.5px;font-weight:600;color:var(--primary);transition:color .4s}
+.occ:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.occ.on{background:var(--primary);border-color:var(--primary);box-shadow:0 18px 30px -14px rgba(43,32,59,.75)}
+.occ.on b{color:#fff}
+.occ.on .e{filter:none;opacity:1}
+.rec{display:flex;gap:16px;padding:16px}
+.rec .vis{width:118px;height:176px;flex-shrink:0;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(170deg,#f2ece4,#e5d9cb);display:flex;align-items:flex-end;justify-content:center}
+.rec .vis path{transition:fill .7s var(--ease)}
+.rec .vis .tag{position:absolute;top:9px;left:9px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;background:rgba(255,255,255,.85);padding:5px 8px;border-radius:9px;color:var(--primary)}
+.rec .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;transition:opacity .25s}
+.rec .info.out{opacity:0}
+.rec .info h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.05;color:var(--primary)}
+.pc{display:flex;gap:9px;align-items:center;font-size:12.5px;line-height:1.3}
+.pc i{width:12px;height:12px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.rec .why{margin-top:auto;font-size:11.5px;line-height:1.45;color:var(--primary);padding-top:10px;border-top:1px solid var(--hair)}
+
+/* ---------------- TRY ON ---------------- */
+.vs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.panel{position:relative;height:290px;border-radius:24px;overflow:hidden;box-shadow:var(--sh-2)}
+.panel.store{background:linear-gradient(170deg,#ecebee,#d9d6de)}
+.panel.you{background:linear-gradient(170deg,#efe6db,#dccbb7)}
+.panel .lab{position:absolute;left:12px;top:12px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:6px 9px;border-radius:10px;background:rgba(255,255,255,.78);color:var(--primary);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:3}
+.panel.you .lab{background:var(--primary);color:var(--accent)}
+.panel svg.fig{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;z-index:1}
+.panel.has img{opacity:1}
+.panel .drop{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;font-size:11px;font-weight:600;padding:9px;border-radius:14px;text-align:center;background:rgba(255,255,255,.75);color:var(--primary);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.panel .scan{position:absolute;left:0;right:0;height:2px;top:0;z-index:4;opacity:0;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 18px 4px rgba(214,195,165,.7)}
+.panel.scanning .scan{opacity:1;animation:scan 1.6s var(--ease) infinite}
+@keyframes scan{0%{top:0}100%{top:100%}}
+.panel.done svg.fig{animation:reveal .9s var(--ease)}
+@keyframes reveal{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+.vsdot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-style:italic;font-size:17px;color:var(--primary);background:var(--bg);box-shadow:var(--sh-2),0 0 0 5px rgba(248,246,243,.6)}
+.result{margin-top:14px;padding:20px}
+.result .top{display:flex;gap:18px;align-items:center}
+.ring{position:relative;width:96px;height:96px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .t{stroke:rgba(43,32,59,.08)}
+.ring .b{stroke:url(#rg);stroke-dasharray:263.9;stroke-dashoffset:263.9;transition:stroke-dashoffset 1.6s var(--ease)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .v b{font-family:var(--serif);font-weight:400;font-size:32px;color:var(--primary);line-height:1}
+.ring .v small{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.result h3{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--primary);line-height:1.05}
+.list{list-style:none;margin-top:16px;border-top:1px solid var(--hair)}
+.list li{display:flex;gap:12px;align-items:center;padding:12px 0;font-size:14px;color:var(--primary)}
+.list li+li{border-top:1px solid var(--hair)}
+.ic{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:12px;font-weight:700}
+.ic.ok{background:rgba(125,91,166,.12);color:var(--secondary)}
+.ic.warn{background:rgba(214,195,165,.35);color:#7a5a2a}
+.list .hd{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:16px 0 4px}
+
+/* ---------------- AURA ---------------- */
+.season{position:relative;margin-top:20px;border-radius:30px;padding:26px 24px 24px;overflow:hidden;color:#fff;box-shadow:var(--sh-2);
+  background:radial-gradient(120% 90% at 100% 0%,rgba(125,91,166,.85),transparent 60%),linear-gradient(160deg,#3a2c50,#1e1629)}
+.season::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 8px);pointer-events:none}
+.season .kicker{color:var(--accent)}
+.season h2{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;margin-top:10px}
+.season h2 em{font-style:italic}
+.season p{font-size:13px;line-height:1.6;opacity:.82;margin-top:12px;max-width:270px}
+.season .chips{display:flex;gap:8px;margin-top:18px}
+.season .chips span{font-size:11px;padding:7px 11px;border-radius:14px;border:1px solid rgba(214,195,165,.45);color:var(--accent)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fact{padding:18px}
+.fact .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fact .v{font-family:var(--serif);font-size:24px;color:var(--primary);margin-top:6px}
+.fact .d{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.sw-wrap{padding:20px}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.2}
+.sw i{width:58px;height:58px;border-radius:50%;position:relative;box-shadow:0 10px 18px -10px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.55);transition:transform .45s var(--ease)}
+.sw i::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),transparent 45%)}
+.sw:hover i,.sw.on i{transform:translateY(-5px) scale(1.06)}
+.sw.on{color:var(--primary)}
+.sw-info{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--primary);min-height:20px}
+.avoid{display:flex;gap:14px;align-items:center;padding:16px 20px;margin-top:10px}
+.avoid .dots{display:flex}
+.avoid .dots i{width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);margin-left:-9px;position:relative;filter:saturate(.9)}
+.avoid .dots i:first-child{margin-left:0}
+.avoid .dots i::after{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:1.5px;background:rgba(255,255,255,.9);transform:rotate(45deg)}
+.cuts{display:flex;flex-wrap:wrap;gap:8px}
+.cut{font-size:12.5px;padding:10px 15px;border-radius:22px;background:var(--glass-hi);border:1px solid var(--hair);color:var(--primary);transition:all .35s var(--ease)}
+.cut:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.persona{padding:20px;display:flex;gap:16px;align-items:center}
+.persona .mono{width:64px;height:64px;border-radius:20px;flex-shrink:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--accent);background:var(--primary)}
+.dna{padding:22px;position:relative;overflow:hidden}
+.dna::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(214,195,165,.45),transparent 70%)}
+.dna .rows{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.dna .row .l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--primary);margin-bottom:7px}
+.dna .row .l span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:5px;border-radius:3px;background:rgba(43,32,59,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width 1.4s var(--ease)}
+.dna .code{margin-top:20px;padding-top:16px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center}
+.dna .code b{font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:.2em;color:var(--primary)}
+
+/* ---------------- WARDROBE ---------------- */
+.cats{display:flex;gap:8px;overflow-x:auto;margin:20px -24px 0;padding:2px 24px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex-shrink:0;height:40px;padding:0 18px;border-radius:20px;font-size:13px;font-weight:500;background:var(--glass-hi);border:1px solid var(--hair);color:var(--primary);transition:all .35s var(--ease)}
+.cat.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.item{border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--sh-1);transition:transform .45s var(--ease),box-shadow .45s var(--ease);animation:in .6s var(--ease) both}
+.item:nth-child(3n+2){transform:translateY(0)}
+.item:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}
+.item .ph{height:168px;display:grid;place-items:center;position:relative}
+.item .ph svg{transition:transform .8s var(--ease)}
+.item:hover .ph svg{transform:scale(1.06)}
+.item .fav{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.8);color:var(--primary);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.item .fav.on{color:var(--secondary)}.item .fav.on svg{fill:currentColor}
+.item .worn{position:absolute;left:10px;bottom:10px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:5px 8px;border-radius:9px;background:rgba(43,32,59,.85);color:var(--accent)}
+.item .m{padding:12px 14px 14px}
+.item .m b{display:block;font-size:13px;font-weight:600;color:var(--primary)}
+.item .m small{font-size:11px;color:var(--muted)}
+.fab{position:absolute;right:24px;bottom:116px;z-index:40;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:var(--accent);
+  background:linear-gradient(180deg,#3a2d4d,var(--primary));box-shadow:0 18px 34px -12px rgba(43,32,59,.75),inset 0 1px 0 rgba(255,255,255,.15);
+  opacity:0;transform:scale(.5) rotate(-45deg);pointer-events:none;transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab.show:hover{transform:rotate(90deg)}
+
+/* ---------------- PROFILE ---------------- */
+.me{display:flex;align-items:center;gap:16px;margin-top:20px}
+.me .av{width:76px;height:76px;border-radius:50%;padding:2px;background:conic-gradient(from 210deg,var(--accent),var(--secondary),var(--primary),var(--accent));flex-shrink:0}
+.me .av span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--cream);border:3px solid var(--bg);font-family:var(--serif);font-size:32px;color:var(--primary);overflow:hidden}
+.me .av img{width:100%;height:100%;object-fit:cover}
+.me h2{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--primary);line-height:1}
+.member{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:6px 10px;border-radius:12px;background:var(--primary);color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.stat{padding:20px 18px;position:relative;overflow:hidden;transition:transform .4s var(--ease)}
+.stat:hover{transform:translateY(-3px)}
+.stat .n{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;color:var(--primary);font-variant-numeric:tabular-nums}
+.stat .n small{font-size:22px}
+.stat .l{font-size:12px;color:var(--muted);margin-top:8px}
+.stat .delta{position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:700;color:var(--secondary)}
+.stat.dark{background:linear-gradient(160deg,#3a2c50,#1e1629);border-color:transparent}
+.stat.dark .n{color:#fff}.stat.dark .l{color:rgba(255,255,255,.65)}.stat.dark .delta{color:var(--accent)}
+.stat.wide{grid-column:1/-1}
+.spark{margin-top:14px;display:flex;align-items:flex-end;gap:5px;height:44px}
+.spark i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--secondary),rgba(125,91,166,.25));height:0;transition:height 1s var(--ease)}
+.favs{display:flex;gap:10px;margin-top:14px}
+.favs div{flex:1;display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--muted)}
+.favs i{height:54px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.menu{margin-top:12px;padding:4px 20px}
+.menu button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:14px;color:var(--primary);text-align:left}
+.menu button+button{border-top:1px solid var(--hair)}
+.menu svg{color:var(--muted)}
+
+/* ---------------- BEAUTY SCANNER ---------------- */
+.entry{margin-top:14px;padding:18px;display:flex;gap:16px;align-items:center;text-align:left;width:100%;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.entry:hover{transform:translateY(-3px)}
+.entry .lens{width:58px;height:58px;border-radius:18px;flex-shrink:0;display:grid;place-items:center;color:var(--accent);background:linear-gradient(160deg,#3a2c50,#1e1629);position:relative;overflow:hidden}
+.entry .lens::after{content:"";position:absolute;left:8px;right:8px;height:1.5px;background:var(--accent);box-shadow:0 0 10px 2px rgba(214,195,165,.7);animation:lens 2.4s ease-in-out infinite}
+@keyframes lens{0%,100%{top:14px}50%{top:42px}}
+.entry b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;color:var(--primary)}
+.entry .new{font-size:9.5px;letter-spacing:.16em;font-weight:700;padding:4px 7px;border-radius:8px;background:var(--accent);color:var(--primary);margin-left:6px;vertical-align:4px}
+.scanbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass-hi);box-shadow:var(--sh-1);color:var(--primary)}
+.backbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--primary);height:40px;padding:0 14px 0 8px;border-radius:20px;background:var(--glass-hi);box-shadow:var(--sh-1)}
+.skin{padding:18px 20px;margin-top:18px}
+.skin .grp{margin-top:14px}
+.skin .grp:first-of-type{margin-top:12px}
+.skin .gl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg button{font-size:12px;padding:8px 12px;border-radius:16px;border:1px solid var(--hair);background:rgba(255,255,255,.7);color:var(--primary);transition:all .3s var(--ease)}
+.tg button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.tg.al button.on{background:#7a5a2a;border-color:#7a5a2a}
+.scanner{position:relative;margin-top:14px;height:210px;border-radius:26px;overflow:hidden;cursor:pointer;box-shadow:var(--sh-2);
+  background:radial-gradient(120% 100% at 50% 0%,#3a2c50,#16111e)}
+.scanner .frame{position:absolute;inset:26px 40px;border-radius:18px}
+.scanner .frame i{position:absolute;width:26px;height:26px;border-color:var(--accent);border-style:solid;border-width:0}
+.scanner .frame i:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px;border-top-left-radius:14px}
+.scanner .frame i:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px;border-top-right-radius:14px}
+.scanner .frame i:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:14px}
+.scanner .frame i:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:14px}
+.scanner .line{position:absolute;left:46px;right:46px;top:30px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 18px 4px rgba(214,195,165,.6);animation:sl 2.6s ease-in-out infinite}
+@keyframes sl{0%,100%{top:30px}50%{top:178px}}
+.scanner.busy .line{animation-duration:.9s}
+.scanner .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:0 60px;z-index:2}
+.scanner .cap b{font-family:var(--serif);font-weight:400;font-size:22px}
+.scanner .cap span{font-size:12px;opacity:.7;line-height:1.4}
+.scanner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.scanner.has img{opacity:.35}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 10px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--hair)}
+.inci{width:100%;min-height:96px;resize:vertical;border-radius:20px;border:1px solid var(--hair);background:rgba(255,255,255,.75);padding:14px 16px;font:inherit;font-size:13px;line-height:1.5;color:var(--text);outline:none;transition:border-color .3s,box-shadow .3s}
+.inci:focus{border-color:rgba(125,91,166,.5);box-shadow:0 0 0 4px rgba(125,91,166,.1)}
+.samples{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.samples button{font-size:12px;font-weight:600;color:var(--secondary);padding:8px 12px;border-radius:14px;background:rgba(125,91,166,.08)}
+.btn.ghost{background:#fff;color:var(--primary);box-shadow:var(--sh-1);height:54px;margin-top:12px}
+.verdict{margin-top:20px;padding:22px;display:none}
+.verdict.show{display:block;animation:in .7s var(--ease) both}
+.vhead{display:flex;gap:16px;align-items:center}
+.vbadge{width:72px;height:72px;border-radius:22px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-size:28px;line-height:1}
+.vbadge small{font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;margin-top:4px;font-weight:700}
+.v-good .vbadge{background:rgba(125,91,166,.12);color:var(--secondary)}
+.v-mid .vbadge{background:rgba(214,195,165,.4);color:#6d5126}
+.v-bad .vbadge{background:#2B203B;color:var(--accent)}
+.vhead h3{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--primary);line-height:1.05}
+.vlist{list-style:none;margin-top:14px}
+.vlist .hd{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:14px 0 6px;border-top:1px solid var(--hair)}
+.vlist li.r{display:flex;gap:12px;padding:9px 0;font-size:13px;line-height:1.45;color:var(--primary)}
+.vlist li.r b{font-weight:600}
+.vlist li.r span.t{color:var(--muted)}
+.ic.bad{background:#2B203B;color:var(--accent)}
+.shade{margin-top:12px;padding:14px 16px;border-radius:18px;background:rgba(214,195,165,.22);font-size:12.5px;line-height:1.5;color:var(--primary);display:flex;gap:12px;align-items:center}
+.shade .chips{display:flex}
+.shade .chips i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;margin-left:-6px}
+.shade .chips i:first-child{margin-left:0}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:20px;padding:4px;border-radius:24px;background:rgba(43,32,59,.06)}
+.seg button{height:42px;border-radius:20px;font-size:13.5px;font-weight:600;color:var(--muted);transition:all .4s var(--ease)}
+.seg button.on{background:#fff;color:var(--primary);box-shadow:var(--sh-1)}
+.comp{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:16px;gap:2px}
+.comp i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:50%}
+
+/* ---------------- tab bar ---------------- */
+.tabbar{position:absolute;left:14px;right:14px;bottom:20px;height:74px;z-index:50;border-radius:30px;
+  background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 44px -18px rgba(43,32,59,.4);
+  backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 7px}
+.tab{position:relative;z-index:1;height:60px;border-radius:23px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--muted);transition:color .35s}
+.tab svg{transition:transform .5s var(--ease)}
+.tab.on{color:var(--primary)}
+.tab.on svg{transform:translateY(-1px)}
+.tab:hover{color:var(--primary)}
+.pill{position:absolute;top:7px;height:60px;border-radius:23px;background:rgba(43,32,59,.07);box-shadow:inset 0 0 0 1px rgba(43,32,59,.04);transition:left .55s var(--ease),width .55s var(--ease)}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--primary);z-index:60;opacity:.9}
+
+/* ---------------- overlays ---------------- */
+.scrim{position:absolute;inset:0;z-index:70;background:rgba(30,22,41,.32);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:71;background:var(--bg);border-radius:34px 34px 0 0;padding:14px 24px 44px;transform:translateY(105%);transition:transform .55s var(--ease)}
+.sheet.show{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(43,32,59,.16);margin:0 auto 20px}
+.sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.sheet .opts button{background:#fff;border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;text-align:left;font-size:13.5px;font-weight:600;color:var(--primary);box-shadow:var(--sh-1);transition:transform .3s var(--ease)}
+.sheet .opts button:hover{transform:translateY(-2px)}
+.sheet .opts svg{color:var(--secondary)}
+.toast{position:absolute;top:62px;left:50%;z-index:80;transform:translate(-50%,-16px);opacity:0;pointer-events:none;white-space:nowrap;
+  background:rgba(43,32,59,.92);color:#fff;font-size:13px;font-weight:500;padding:12px 18px;border-radius:22px;box-shadow:var(--sh-2);display:flex;gap:8px;align-items:center;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:all .5s var(--ease)}
+.toast b{color:var(--accent);font-weight:600}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:980px){.stage{flex-direction:column;gap:34px}.pitch{text-align:center;max-width:460px}.pitch .wordmark{font-size:56px}.pitch .line{margin:20px auto}.pitch h2{font-size:26px}.pitch p,.pitch .badges{display:none}}
+@media (max-width:520px){
+  body{display:block}
+  .stage{padding:0;gap:0}.pitch{display:none}
+  .device{width:100vw;height:100dvh;border-radius:0;padding:0;background:none;box-shadow:none}
+  .screen{border-radius:0}.island,.status,.homebar{display:none}
+  .view{padding-top:calc(24px + env(safe-area-inset-top))}
+  .tabbar{bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <aside class="pitch">
+    <div class="wordmark">AURA</div>
+    <div class="line"></div>
+    <h2>Not on the model.<br>On you.</h2>
+    <p>Your AI stylist knows your colors, your proportions and your wardrobe, and shows every piece on your own body before you spend a cent.</p>
+    <div class="badges"><span>AI Try-On</span><span>Color Analysis</span><span>Smart Wardrobe</span></div>
+  </aside>
+
+  <div class="device">
+    <div class="screen" id="screen">
+      <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span>
+      <div class="island" aria-hidden="true"></div>
+      <div class="status" aria-hidden="true">
+        <span id="clock">9:41</span>
+        <span class="r">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .5C5.2.5 2.6 1.6.7 3.5L2 4.9a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.4-1.4A6.8 6.8 0 0 0 8 4.1 6.8 6.8 0 0 0 3.2 6l1.4 1.4c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l2-2a2.9 2.9 0 0 0-4 0z"/></svg>
+          <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".35"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg>
+        </span>
+      </div>
+
+      <div class="views">
+
+<!-- ================= HOME ================= -->
+<section class="view active" id="v-home" aria-label="Home">
+  <div class="brandbar in">
+    <div class="logo">AURA</div>
+    <span style="display:flex;gap:8px">
+    <button class="scanbtn" data-open="scan" aria-label="Open beauty scanner"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg></button>
+    <button class="bell" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i></i></button>
+    </span>
+  </div>
+
+  <div class="hero in" id="hero" role="button" tabindex="0" aria-label="Upload your portrait">
+    <svg class="fig" width="230" height="300" viewBox="0 0 230 300" aria-hidden="true">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb8a5"/><stop offset="1" stop-color="#b9a18c"/></linearGradient>
+        <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d2f52"/><stop offset="1" stop-color="#2B203B"/></linearGradient>
+      </defs>
+      <path d="M82 70c0-26 15-44 33-44s33 18 33 44c0 8-2 16-4 22 8 4 12 10 12 10H74s4-6 12-10c-2-6-4-14-4-22z" fill="#5a4636"/>
+      <ellipse cx="115" cy="76" rx="27" ry="33" fill="url(#skin)"/>
+      <path d="M103 104h24v22h-24z" fill="url(#skin)"/>
+      <path d="M40 300c2-70 22-150 75-170 53 20 73 100 75 170z" fill="url(#coat)"/>
+      <path d="M115 130l-22 60 22 110 22-110z" fill="#e9e1d6"/>
+      <path d="M115 130l-18 6 18 54 18-54z" fill="#d6c3a5" opacity=".9"/>
+    </svg>
+    <img alt="Your portrait" id="heroImg">
+    <div class="veil"></div>
+    <span class="upl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg>Your photo</span>
+    <div class="copy">
+      <div class="k">Your AI fitting room</div>
+      <h1>Not on the model.<br><em>On you.</em></h1>
+    </div>
+  </div>
+  <input type="file" accept="image/*" class="hidden-input" id="heroFile" aria-label="Upload portrait">
+
+  <div class="greet in">
+    <p class="small" id="greet">Good morning, Julia</p>
+    <h2 class="display">Where are you<br><em>going today?</em></h2>
+  </div>
+
+  <div class="occ-grid in" id="occ" role="group" aria-label="Occasion"></div>
+
+  <button class="card entry in" data-open="scan">
+    <span class="lens"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 3h6v4H9z"/><path d="M8 7h8l1 4v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9z"/></svg></span>
+    <span style="flex:1;min-width:0"><b>Beauty Scanner<span class="new">NEW</span></b><span class="small">Scan ingredients, see if it suits your skin and why</span></span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+
+  <div class="sec in">
+    <div class="sec-h"><h3 class="title">Today's recommendation</h3><button class="more" id="another">Another look</button></div>
+    <div class="card rec">
+      <div class="vis">
+        <span class="tag" id="recTag">Work</span>
+        <svg width="108" height="160" viewBox="0 0 108 160" aria-hidden="true">
+          <circle cx="54" cy="20" r="13" fill="#cdb8a5"/><path d="M47 31h14v7H47z" fill="#cdb8a5"/>
+          <path id="rTop" d="M24 42Q54 32 84 42L90 94H18Z" fill="#7F9CB8"/>
+          <path id="rBot" d="M22 92h64l-6 68H60l-6-44-6 44H28Z" fill="#2B203B"/>
+        </svg>
+      </div>
+      <div class="info" id="recInfo">
+        <h3 id="recTitle"></h3>
+        <div id="recPieces" style="display:flex;flex-direction:column;gap:7px"></div>
+        <p class="why" id="recWhy"></p>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn in" id="showMe">
+    <svg class="gold" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 17l-1.9-5.3L5 9.8l5.1-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+    Show me on my body
+  </button>
+</section>
+
+<!-- ================= TRY ON ================= -->
+<section class="view" id="v-try" aria-label="AI Try-On">
+  <div class="in">
+    <p class="kicker">AI Try-On</p>
+    <h2 class="display" style="margin-top:10px">Their photo.<br><em>Your body.</em></h2>
+  </div>
+
+  <div class="vs in">
+    <div class="panel store" id="storePanel" role="button" tabindex="0" aria-label="Upload photo from store">
+      <span class="lab">Photo from store</span>
+      <svg class="fig" width="120" height="270" viewBox="0 0 120 270" aria-hidden="true">
+        <ellipse cx="60" cy="34" rx="15" ry="18" fill="#cfc2b6"/><path d="M54 50h12v12H54z" fill="#cfc2b6"/>
+        <path d="M34 66Q60 56 86 66L92 130Q60 142 28 130Z" fill="#8a7a99"/>
+        <path d="M28 130Q60 142 92 130L100 270H20Z" fill="#7b6a8c"/>
+        <path d="M52 270V200M68 270V200" stroke="#cfc2b6" stroke-width="7"/>
+      </svg>
+      <img alt="Clothing from store" id="storeImg">
+      <span class="drop">Tap to upload a product photo</span>
+    </div>
+    <div class="vsdot" aria-hidden="true">vs</div>
+    <div class="panel you" id="youPanel">
+      <span class="lab">You wearing it</span>
+      <svg class="fig" id="youFig" width="150" height="270" viewBox="0 0 150 270" aria-hidden="true">
+        <path d="M50 52c0-22 11-36 25-36s25 14 25 36c0 6-1 12-3 16 6 3 9 7 9 7H44s3-4 9-7c-2-4-3-10-3-16z" fill="#5a4636"/>
+        <ellipse cx="75" cy="52" rx="19" ry="23" fill="#c9b29d"/><path d="M67 72h16v14H67z" fill="#c9b29d"/>
+        <path id="youTop" d="M30 92Q75 78 120 92L124 140Q75 154 26 140Z" fill="#33406b"/>
+        <path id="youBot" d="M26 140Q75 154 124 140L136 270H14Z" fill="#2c3860"/>
+        <path d="M75 92l-12 6 12 22 12-22z" fill="#c9b29d"/>
+      </svg>
+      <img alt="Your preview" id="youImg">
+      <span class="scan" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="card result in">
+    <div class="top">
+      <div class="ring">
+        <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6C3A5"/><stop offset=".5" stop-color="#7D5BA6"/><stop offset="1" stop-color="#2B203B"/></linearGradient></defs>
+          <circle class="t" cx="48" cy="48" r="42"/><circle class="b" id="ringBar" cx="48" cy="48" r="42"/>
+        </svg>
+        <div class="v"><b><span id="score">0</span>%</b><small>Match</small></div>
+      </div>
+      <div>
+        <p class="kicker">Wrap midi dress</p>
+        <h3 style="margin-top:6px">A beautiful match for you</h3>
+        <p class="small" style="margin-top:6px">Analysed against your Aura profile</p>
+      </div>
+    </div>
+    <ul class="list">
+      <li><span class="ic ok">✓</span>Matches your color season</li>
+      <li><span class="ic ok">✓</span>Improves your proportions</li>
+      <li><span class="ic ok">✓</span>Works for your body shape</li>
+      <li class="hd">Stylist notes</li>
+      <li><span class="ic warn">⚠</span>Even better in navy blue</li>
+      <li><span class="ic warn">⚠</span>Avoid the oversized version</li>
+    </ul>
+  </div>
+
+  <button class="btn in" id="gen">
+    <svg class="gold" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 17l-1.9-5.3L5 9.8l5.1-1.9z"/></svg>
+    <span>Generate AI Preview</span>
+  </button>
+  <input type="file" accept="image/*" class="hidden-input" id="storeFile" aria-label="Upload product photo">
+</section>
+
+<!-- ================= BEAUTY SCANNER ================= -->
+<section class="view" id="v-scan" aria-label="Beauty Scanner">
+  <div class="in"><button class="backbtn" data-open="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Home</button></div>
+  <div class="in" style="margin-top:18px">
+    <p class="kicker">Beauty Scanner</p>
+    <h2 class="display" style="margin-top:10px">Not for every skin.<br><em>For yours.</em></h2>
+  </div>
+
+  <div class="seg in" id="mode" role="tablist" aria-label="Scanner type">
+    <button class="on" data-m="cos" role="tab" aria-selected="true">Cosmetics</button>
+    <button data-m="fab" role="tab" aria-selected="false">Fabrics</button>
+  </div>
+
+  <div class="card skin in">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="title" style="font-size:21px" id="profTitle">My skin profile</h3><span class="small">Tap to edit</span></div>
+    <div class="grp"><div class="gl">Skin type</div><div class="tg" data-g="type"></div></div>
+    <div class="grp"><div class="gl">Allergies &amp; sensitivities</div><div class="tg al" data-g="allergy"></div></div>
+    <div class="grp"><div class="gl">Preferences</div><div class="tg" data-g="pref"></div></div>
+  </div>
+
+  <div class="scanner in" id="scanner" role="button" tabindex="0" aria-label="Scan ingredients or upload product image">
+    <img alt="Scanned product" id="scanImg">
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <span class="line" aria-hidden="true"></span>
+    <div class="cap"><b id="scanCap">Scan the ingredients</b><span>Photo of the label or a product image from the internet</span></div>
+  </div>
+  <input type="file" accept="image/*" capture="environment" class="hidden-input" id="scanFile" aria-label="Upload product image">
+
+  <div class="in">
+    <div class="or">or paste the ingredient list</div>
+    <label for="inci" class="hidden-input">Ingredient list</label>
+    <textarea class="inci" id="inci" placeholder="Aqua, Glycerin, Niacinamide, Parfum…"></textarea>
+    <div class="samples"><button data-sample="0">Sample: Luminous Foundation</button><button data-sample="1">Sample: Mineral Skin Tint</button></div>
+    <button class="btn" id="analyse" style="margin-top:16px"><svg class="gold" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 17l-1.9-5.3L5 9.8l5.1-1.9z"/></svg><span>Analyse for my skin</span></button>
+  </div>
+
+  <div class="card verdict" id="verdict" aria-live="polite"></div>
+</section>
+
+<!-- ================= AURA ================= -->
+<section class="view" id="v-aura" aria-label="My Aura">
+  <div class="in">
+    <p class="kicker">My Aura</p>
+    <h2 class="display" style="margin-top:10px">What makes<br><em>you glow.</em></h2>
+  </div>
+
+  <div class="season in">
+    <p class="kicker">Color season</p>
+    <h2>Soft <em>Summer</em></h2>
+    <p>Cool undertone, gentle contrast, ash-brown hair. Muted, dusty tones make your skin look rested and luminous.</p>
+    <div class="chips"><span>Cool undertone</span><span>Low contrast</span><span>Muted</span></div>
+  </div>
+
+  <div class="duo in">
+    <div class="card fact"><div class="k">Body shape</div><div class="v">Hourglass</div><div class="d">Balanced shoulders and hips, a defined waist worth showing.</div></div>
+    <div class="card fact"><div class="k">Style personality</div><div class="v">Modern Classic</div><div class="d">Clean lines, quiet luxury, one refined detail.</div></div>
+  </div>
+
+  <div class="sec in">
+    <div class="sec-h"><h3 class="title">Best colors</h3><span class="more">8 shades</span></div>
+    <div class="card sw-wrap">
+      <div class="sws" id="sws"></div>
+      <div class="sw-info" id="swInfo">Tap a shade to see how to wear it.</div>
+    </div>
+    <div class="card avoid">
+      <div class="dots"><i style="background:#E07B2E"></i><i style="background:#C9A227"></i><i style="background:#9A6A35"></i><i style="background:#1C1C1C"></i></div>
+      <div><p class="kicker" style="color:var(--muted)">Avoid near your face</p><p class="small" style="margin-top:4px;color:var(--primary)">Orange, mustard, camel, pure black</p></div>
+    </div>
+  </div>
+
+  <div class="sec in">
+    <div class="sec-h"><h3 class="title">Best cuts</h3></div>
+    <div class="cuts">
+      <span class="cut">Wrap dresses</span><span class="cut">V-necklines</span><span class="cut">High-waist trousers</span>
+      <span class="cut">Belted coats</span><span class="cut">Pencil skirts</span><span class="cut">Fitted fine knits</span><span class="cut">Bias-cut silk</span>
+    </div>
+  </div>
+
+  <div class="sec in">
+    <div class="card dna" id="dna">
+      <p class="kicker">Your Fashion DNA</p>
+      <h3 class="title" style="margin-top:8px">Quietly confident,<br><em style="font-style:italic">softly feminine.</em></h3>
+      <div class="rows">
+        <div class="row"><div class="l"><span>Classic</span><span>82%</span></div><div class="bar"><i data-w="82"></i></div></div>
+        <div class="row"><div class="l"><span>Minimal</span><span>68%</span></div><div class="bar"><i data-w="68"></i></div></div>
+        <div class="row"><div class="l"><span>Romantic</span><span>46%</span></div><div class="bar"><i data-w="46"></i></div></div>
+        <div class="row"><div class="l"><span>Bold</span><span>21%</span></div><div class="bar"><i data-w="21"></i></div></div>
+      </div>
+      <div class="code"><span class="small">DNA code</span><b>CL · MN · RO</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WARDROBE ================= -->
+<section class="view" id="v-ward" aria-label="Wardrobe">
+  <div class="in">
+    <p class="kicker">Wardrobe</p>
+    <h2 class="display" style="margin-top:10px">Your <em>closet.</em></h2>
+    <p class="small" style="margin-top:8px"><span id="wcount">14</span> pieces · 96 outfits possible</p>
+  </div>
+  <div class="cats in" id="cats" role="group" aria-label="Category"></div>
+  <div class="wgrid" id="wgrid"></div>
+</section>
+
+<!-- ================= PROFILE ================= -->
+<section class="view" id="v-prof" aria-label="Profile">
+  <div class="in"><p class="kicker">Profile</p></div>
+  <div class="me in">
+    <div class="av"><span id="meAv">J</span></div>
+    <div><h2>Julia Novak</h2><span class="member">AURA Premium</span></div>
+  </div>
+  <div class="stats in">
+    <div class="card stat"><span class="delta">+12</span><div class="n" data-n="148">0</div><div class="l">Outfits generated</div></div>
+    <div class="card stat dark"><span class="delta">this year</span><div class="n"><small>€</small><span data-n="640">0</span></div><div class="l">Money saved on wrong buys</div></div>
+    <div class="card stat wide">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div class="n" data-n="7">0</div><div class="l">Unused clothes · worn 0× in 90 days</div></div>
+        <button class="more" onclick="window.__go('ward')">Style them</button>
+      </div>
+      <div class="spark" id="spark" aria-hidden="true"></div>
+    </div>
+    <div class="card stat wide">
+      <div class="l" style="margin-top:0">Favorite colors</div>
+      <div class="favs">
+        <div><i style="background:#5B3A6E"></i>Plum</div>
+        <div><i style="background:#7F9CB8"></i>Dusty Blue</div>
+        <div><i style="background:#B48CA8"></i>Mauve</div>
+        <div><i style="background:#D6C3A5"></i>Champagne</div>
+      </div>
+    </div>
+  </div>
+  <div class="card menu in">
+    <button>Retake my body scan <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button>Subscription · €9.99 / month <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button>Privacy · photos stay on device <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+      </div><!-- /views -->
+
+      <button class="fab" id="fab" aria-label="Add item to wardrobe"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+
+      <nav class="tabbar" id="tabbar" aria-label="Main navigation">
+        <span class="pill" id="pill" aria-hidden="true"></span>
+        <button class="tab on" data-v="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+        <button class="tab" data-v="try"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 17l-1.9-5.3L5 9.8l5.1-1.9z"/><path d="M5 21h14"/></svg>Try On</button>
+        <button class="tab" data-v="aura"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.5" opacity=".6"/><circle cx="12" cy="12" r="9.5" opacity=".3"/></svg>Aura</button>
+        <button class="tab" data-v="ward"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.2a2.1 2.1 0 1 1 2.1-2.1"/><path d="M12 7.2V9l-8.4 6.6A1.3 1.3 0 0 0 4.4 18h15.2a1.3 1.3 0 0 0 .8-2.4L12 9"/></svg>Wardrobe</button>
+        <button class="tab" data-v="prof"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Profile</button>
+      </nav>
+      <div class="homebar" aria-hidden="true"></div>
+
+      <div class="scrim" id="scrim"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-label="Add to wardrobe">
+        <div class="grab"></div>
+        <h3 class="title">Add to wardrobe</h3>
+        <p class="small" style="margin-top:6px">AURA recognises type, color, fabric and cut automatically.</p>
+        <div class="opts">
+          <button data-add><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg>Take a photo</button>
+          <button data-add><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 9"/></svg>From gallery</button>
+          <button data-add><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Paste shop link</button>
+          <button data-add><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Import receipts</button>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  function tween(ms, fn){ const t0 = performance.now(); (function f(t){ const p = Math.min(1,(t-t0)/ms); fn(ease(p)); if(p<1) requestAnimationFrame(f); })(t0); }
+
+  /* clock + greeting */
+  const now = new Date(), hr = now.getHours();
+  $('#clock').textContent = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+  $('#greet').textContent = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Julia';
+
+  /* toast */
+  let tt;
+  function toast(html){ const t = $('#toast'); t.innerHTML = html; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400); }
+
+  /* ---------- navigation ---------- */
+  const order = ['home','try','aura','ward','prof'];
+  const tabs = $$('.tab'), pill = $('#pill');
+  let cur = 'home';
+  const pillTo = t => { pill.style.left = t.offsetLeft + 'px'; pill.style.width = t.offsetWidth + 'px'; };
+  function go(v){
+    if (v === cur) { $('#v-' + v).scrollTo({ top:0, behavior:'smooth' }); return; }
+    const idx = x => x === 'scan' ? 0.5 : order.indexOf(x);
+    const fwd = idx(v) > idx(cur);
+    const from = $('#v-' + cur), to = $('#v-' + v);
+    from.classList.remove('active'); from.classList.toggle('back', fwd);
+    to.classList.remove('back'); if (!fwd) { to.classList.add('back'); void to.offsetWidth; to.classList.remove('back'); }
+    to.scrollTop = 0; to.classList.add('active');
+    const tabV = v === 'scan' ? 'home' : v;
+    tabs.forEach(t => t.classList.toggle('on', t.dataset.v === tabV));
+    pillTo(tabs.find(t => t.dataset.v === tabV));
+    $('#fab').classList.toggle('show', v === 'ward');
+    $('.orb.a').style.transform = `translate(${idx(v) * -18}px, ${idx(v) * 14}px)`;
+    cur = v;
+    if (v === 'try') runScore();
+    if (v === 'aura') runDNA();
+    if (v === 'prof') runStats();
+  }
+  window.__go = go;
+  /* fit the phone mockup to short desktop windows */
+  function fit(){
+    const d = $('.device');
+    if (innerWidth <= 520) { d.style.transform = ''; d.style.margin = ''; return; }
+    const extra = innerWidth <= 980 ? $('.pitch').offsetHeight + 34 : 0;
+    const s = Math.max(.5, Math.min(1, (innerHeight - 32 - extra) / 868));
+    d.style.transform = s < 1 ? `scale(${s})` : '';
+    d.style.margin = s < 1 ? `${-(868 * (1 - s)) / 2}px ${-(402 * (1 - s)) / 2}px` : '';
+  }
+  fit(); addEventListener('resize', fit);
+  tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.v)));
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => go(b.dataset.open)));
+  requestAnimationFrame(() => pillTo(tabs[0]));
+  addEventListener('resize', () => pillTo($('.tab.on')));
+
+  /* ---------- uploads ---------- */
+  function bindUpload(trigger, input, onLoad){
+    const open = () => input.click();
+    trigger.addEventListener('click', open);
+    trigger.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    input.addEventListener('change', () => {
+      const f = input.files && input.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => onLoad(r.result); r.readAsDataURL(f);
+    });
+  }
+  let portrait = null;
+  bindUpload($('#hero'), $('#heroFile'), src => {
+    portrait = src;
+    $('#heroImg').src = src; $('#hero').classList.add('has');
+    $('#meAv').innerHTML = '<img alt="" src="' + src + '">';
+    toast('<b>Portrait saved.</b> AURA is learning your proportions');
+  });
+  bindUpload($('#storePanel'), $('#storeFile'), src => {
+    $('#storeImg').src = src; $('#storePanel').classList.add('has');
+    $('#storePanel .drop').textContent = 'Tap to change photo';
+    runScore(); toast('<b>Analysing</b> cut, color and fabric…');
+  });
+
+  /* ---------- home: occasions ---------- */
+  const looks = {
+    Court:   { e:'⚖', t:'Composed authority', top:'#33406b', bot:'#33406b', why:'A tailored jacket closed at the waist reads serious without hiding your shape.',
+      p:[['Navy tailored suit','#33406b'],['Ivory silk shell','#F2ECE4'],['Pearl studs','#E9E3DA'],['Classic pumps','#2a2a2a']] },
+    Work:    { e:'💼', t:'Quiet luxury', top:'#7F9CB8', bot:'#2B203B', why:'High waist and a belt define your waist. Dusty blue is pure Soft Summer.',
+      p:[['Silk shirt, dusty blue','#7F9CB8'],['High-waist trousers','#2B203B'],['Stone belted trench','#CFC4BC'],['Leather loafers','#3B3240']] },
+    Meeting: { e:'☕', t:'Polished ease', top:'#B48CA8', bot:'#5E6478', why:'A fine knit tucked into a pencil skirt follows your hourglass line.',
+      p:[['Mauve fine-knit sweater','#B48CA8'],['Slate pencil skirt','#5E6478'],['Structured tote','#4B3A69'],['Pointed flats','#2B203B']] },
+    Theatre: { e:'🎭', t:'Velvet evening', top:'#5B3A6E', bot:'#5B3A6E', why:'A wrap cut is made for your waist. Deep plum glows on cool skin.',
+      p:[['Velvet wrap midi','#5B3A6E'],['Long wool coat','#2B203B'],['Silver drop earrings','#C8C8D0'],['Kitten heels','#2a2a2a']] },
+    Date:    { e:'❤️', t:'Soft romance', top:'#B87A95', bot:'#B87A95', why:'Bias-cut silk skims your curves; the V-neck frames your face.',
+      p:[['Rose satin slip dress','#B87A95'],['Cropped cashmere cardigan','#E8DDE6'],['Fine silver chain','#D6D6DC'],['Strappy sandals','#4B3A69']] },
+    Sport:   { e:'🏃', t:'Studio flow', top:'#7D5BA6', bot:'#2B203B', why:'Cropped layers end at the waist, not the hips, so legs look longer.',
+      p:[['Plum performance top','#7D5BA6'],['Sculpt leggings','#2B203B'],['Cropped zip jacket','#C9C2D6'],['White trainers','#F4F2F0']] }
+  };
+  let occ = 'Work';
+  const occBox = $('#occ');
+  Object.entries(looks).forEach(([k, L]) => {
+    const b = document.createElement('button');
+    b.className = 'occ'; b.dataset.k = k;
+    b.innerHTML = `<span class="e" aria-hidden="true">${L.e}</span><b>${k}</b>`;
+    b.addEventListener('click', () => { occ = k; paintOcc(); renderRec(); });
+    occBox.appendChild(b);
+  });
+  function paintOcc(){ $$('.occ').forEach(b => { const on = b.dataset.k === occ; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+  function renderRec(){
+    const L = looks[occ], info = $('#recInfo');
+    info.classList.add('out');
+    $('#rTop').setAttribute('fill', L.top); $('#rBot').setAttribute('fill', L.bot); $('#recTag').textContent = occ;
+    setTimeout(() => {
+      $('#recTitle').textContent = L.t;
+      $('#recPieces').innerHTML = L.p.map(([n,c]) => `<div class="pc"><i style="background:${c}"></i>${n}</div>`).join('');
+      $('#recWhy').textContent = L.why;
+      info.classList.remove('out');
+    }, 230);
+  }
+  paintOcc(); renderRec();
+  $('#another').addEventListener('click', () => { const k = Object.keys(looks); occ = k[(k.indexOf(occ) + 1) % k.length]; paintOcc(); renderRec(); });
+  $('#showMe').addEventListener('click', () => { go('try'); setTimeout(generate, 650); });
+
+  /* ---------- try on ---------- */
+  const SCORE = 87;
+  function runScore(){
+    const bar = $('#ringBar'), C = 2 * Math.PI * 42;
+    bar.style.transition = 'none'; bar.style.strokeDashoffset = C; void bar.getBoundingClientRect();
+    bar.style.transition = ''; bar.style.strokeDashoffset = C * (1 - SCORE / 100);
+    tween(1600, p => $('#score').textContent = Math.round(SCORE * p));
+  }
+  const gen = $('#gen'), you = $('#youPanel');
+  const genLabel = gen.innerHTML;
+  function generate(){
+    if (gen.disabled) return;
+    gen.disabled = true;
+    gen.innerHTML = '<span class="spin"></span><span>Dressing you…</span>';
+    you.classList.remove('done'); you.classList.add('scanning');
+    setTimeout(() => {
+      you.classList.remove('scanning'); void you.offsetWidth; you.classList.add('done');
+      if (portrait) { $('#youImg').src = portrait; you.classList.add('has'); }
+      gen.disabled = false;
+      gen.innerHTML = genLabel.replace('Generate AI Preview', 'Regenerate Preview');
+      runScore();
+      toast('<b>Preview ready.</b> This is you, not a model');
+    }, 2000);
+  }
+  gen.addEventListener('click', generate);
+
+  /* ---------- aura ---------- */
+  const shades = [
+    ['Plum','#5B3A6E','Evening dresses, velvet, knitwear'],
+    ['Dusty Blue','#7F9CB8','Shirts and blouses close to the face'],
+    ['Mauve','#B48CA8','Fine knits and silk scarves'],
+    ['Navy Ink','#33406b','Your black: suits, coats, trousers'],
+    ['Rose Smoke','#B87A95','Dates, lipstick, soft dresses'],
+    ['Lavender Grey','#A9A3C2','Elegant everyday basics'],
+    ['Sage Mist','#9FB3A8','Weekend layers, linen'],
+    ['Soft Ivory','#EFE8DE','Instead of bright white']
+  ];
+  const sws = $('#sws');
+  shades.forEach(([n,c,d]) => {
+    const b = document.createElement('button');
+    b.className = 'sw'; b.innerHTML = `<i style="background:${c}"></i>${n}`;
+    b.addEventListener('click', () => { $$('.sw').forEach(x => x.classList.toggle('on', x === b)); $('#swInfo').innerHTML = `<b style="font-weight:600">${n}</b> <span style="color:var(--muted)">· ${c} · ${d}</span>`; });
+    sws.appendChild(b);
+  });
+  function runDNA(){
+    $$('#dna .bar i').forEach(i => { i.style.transition = 'none'; i.style.width = '0'; void i.offsetWidth; i.style.transition = ''; i.style.width = i.dataset.w + '%'; });
+  }
+
+  /* ---------- wardrobe ---------- */
+  const shapes = {
+    Jackets:'<path d="M30 14l14-6 6 8 6-8 14 6 10 28-12 4v40H32V48l-12-4z" fill="F"/><path d="M50 16v70" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/><circle cx="50" cy="50" r="1.8" fill="rgba(255,255,255,.5)"/><circle cx="50" cy="62" r="1.8" fill="rgba(255,255,255,.5)"/>',
+    Shoes:'<path d="M12 62c0-12 6-20 12-24l10 14c8 6 22 8 34 10 10 2 18 6 18 12v6H12z" fill="F"/><path d="M12 74h74" stroke="rgba(0,0,0,.18)" stroke-width="3"/>',
+    Dresses:'<path d="M40 8h20l-2 14 6 10-4 10 18 48H18l18-48-4-10 6-10z" fill="F"/><path d="M34 42h32" stroke="rgba(255,255,255,.35)" stroke-width="2"/>',
+    Pants:'<path d="M30 8h40l6 84H56L50 36l-6 56H24z" fill="F"/><path d="M30 18h40" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>',
+    Accessories:'<path d="M28 40h44l6 44H22z" fill="F"/><path d="M38 40c0-14 24-14 24 0" fill="none" stroke="F" stroke-width="4"/><rect x="44" y="52" width="12" height="6" rx="2" fill="#D6C3A5"/>'
+  };
+  const items = [
+    ['Belted wool trench','Jackets','#CFC4BC','#F2EDE7','Worn 18×'],['Ink cropped blazer','Jackets','#2B203B','#ECE7F0','Worn 26×'],['Plum leather jacket','Jackets','#5B3A6E','#F2ECF4','Unused'],
+    ['Classic suede pumps','Shoes','#2a2a2a','#EFECE8','Worn 31×'],['Mauve loafers','Shoes','#B48CA8','#F5EEF3','Worn 9×'],['Ivory trainers','Shoes','#E4DFD8','#F5F2EE','Worn 40×'],
+    ['Velvet wrap midi','Dresses','#5B3A6E','#F2ECF3','Worn 4×'],['Rose silk slip','Dresses','#B87A95','#F7EEF1','Unused'],['Dusty blue shirt dress','Dresses','#7F9CB8','#EDF1F5','Worn 7×'],
+    ['High-waist trousers','Pants','#2B203B','#EEEAF1','Worn 22×'],['Wide-leg linen','Pants','#D9D2C8','#F6F2EC','Unused'],['Slate cigarette pants','Pants','#5E6478','#EEF0F3','Worn 12×'],
+    ['Structured tote','Accessories','#4B3A69','#F0ECF4','Worn 50×'],['Champagne clutch','Accessories','#D6C3A5','#F7F2EA','Worn 3×']
+  ];
+  const cats = ['All','Jackets','Shoes','Dresses','Pants','Accessories'];
+  let cat = 'All';
+  const catBox = $('#cats');
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'cat'; b.textContent = c; b.dataset.c = c;
+    b.addEventListener('click', () => { cat = c; paintCats(); renderGrid(); });
+    catBox.appendChild(b);
+  });
+  function paintCats(){ $$('.cat').forEach(b => { const on = b.dataset.c === cat; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+  function renderGrid(){
+    const list = items.filter(i => cat === 'All' || i[1] === cat);
+    $('#wcount').textContent = list.length;
+    $('#wgrid').innerHTML = list.map(([n,c,f,bg,w], i) => `
+      <article class="item" style="animation-delay:${i * 45}ms">
+        <div class="ph" style="background:${bg}">
+          <svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">${shapes[c].replaceAll('"F"', '"' + f + '"')}</svg>
+          <button class="fav" aria-label="Favourite ${n}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+          ${w === 'Unused' ? '<span class="worn">Unused 90 days</span>' : ''}
+        </div>
+        <div class="m"><b>${n}</b><small>${c === 'Accessories' ? 'Accessory' : c.replace(/s$/, '').replace('Dresse','Dress').replace('Pant','Trousers')} · ${w}</small></div>
+      </article>`).join('');
+    $$('#wgrid .fav').forEach(h => h.addEventListener('click', () => h.classList.toggle('on')));
+  }
+  paintCats(); renderGrid();
+
+  const sheet = $('#sheet'), scrim = $('#scrim');
+  const openSheet = () => { sheet.classList.add('show'); scrim.classList.add('show'); };
+  const closeSheet = () => { sheet.classList.remove('show'); scrim.classList.remove('show'); };
+  $('#fab').addEventListener('click', openSheet);
+  scrim.addEventListener('click', closeSheet);
+  $$('[data-add]').forEach(b => b.addEventListener('click', () => { closeSheet(); toast('<b>Ready.</b> Point your camera at the piece'); }));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  /* =========================================================
+     BEAUTY & FABRIC SCANNER — real rule-based analysis
+     ========================================================= */
+  const GROUPS = {
+    cos: { title:'My skin profile',
+      type:['Dry','Oily','Combination','Sensitive','Acne-prone','Mature'],
+      allergy:['Fragrance','Essential oils','Lanolin','Parabens','MIT preservatives'],
+      pref:['Vegan','Non-comedogenic','Alcohol-free'] },
+    fab: { title:'My body & fabric profile',
+      type:['Sensitive skin','Eczema','I sweat a lot','I feel cold'],
+      allergy:['Wool','Latex'],
+      pref:['Natural fibres','Vegan','Sustainable','Easy care'] }
+  };
+  const prof = { // Julia's defaults
+    cos:{ type:new Set(['Combination','Sensitive']), allergy:new Set(['Fragrance']), pref:new Set(['Non-comedogenic']) },
+    fab:{ type:new Set(['Sensitive skin','I sweat a lot']), allergy:new Set(['Wool']), pref:new Set(['Natural fibres']) }
+  };
+  const SAMPLES = {
+    cos:[
+      { name:'Luminous Skin Foundation', text:'Aqua, Cyclopentasiloxane, Alcohol Denat., Isopropyl Myristate, Glycerin, Titanium Dioxide, Parfum, Linalool, Limonene, Dimethicone, Methylparaben, Tocopherol, CI 77491' },
+      { name:'Mineral Skin Tint SPF 30', text:'Aqua, Zinc Oxide, Squalane, Niacinamide, Glycerin, Sodium Hyaluronate, Panthenol, Ceramide NP, Allantoin, Tocopherol, CI 77492' }
+    ],
+    fab:[
+      { name:'Oversize knit sweater', text:'60% Acrylic, 30% Wool, 10% Polyamide' },
+      { name:'Relaxed shirt', text:'70% Lyocell, 30% Linen' }
+    ]
+  };
+  let mode = 'cos', lastName = '';
+
+  function renderProfile(){
+    $('#profTitle').textContent = GROUPS[mode].title;
+    $$('#v-scan .tg').forEach(box => {
+      const g = box.dataset.g;
+      box.innerHTML = '';
+      GROUPS[mode][g].forEach(opt => {
+        const b = document.createElement('button');
+        const on = prof[mode][g].has(opt);
+        b.textContent = opt; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+        b.addEventListener('click', () => {
+          const s = prof[mode][g]; s.has(opt) ? s.delete(opt) : s.add(opt);
+          b.classList.toggle('on'); b.setAttribute('aria-pressed', s.has(opt));
+          if ($('#verdict').classList.contains('show')) analyse(true);
+        });
+        box.appendChild(b);
+      });
+    });
+    const s = SAMPLES[mode];
+    $$('[data-sample]').forEach((b, i) => b.textContent = 'Sample: ' + s[i].name);
+    $('#scanCap').textContent = mode === 'cos' ? 'Scan the ingredients' : 'Scan the care label';
+    $('#inci').placeholder = mode === 'cos' ? 'Aqua, Glycerin, Niacinamide, Parfum…' : 'e.g. 65% Polyester, 35% Cotton';
+    $('.or').textContent = mode === 'cos' ? 'or paste the ingredient list' : 'or type the fabric composition';
+  }
+  $$('#mode button').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.m;
+    $$('#mode button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    $('#inci').value = ''; lastName = ''; $('#verdict').classList.remove('show');
+    $('#scanner').classList.remove('has');
+    renderProfile();
+  }));
+
+  /* ---- cosmetics rules ---- */
+  const has = (g, v) => prof.cos[g].has(v);
+  const COS = [
+    { re:/\b(parfum|fragrance|aroma)\b/, name:'Parfum', f:() =>
+        has('allergy','Fragrance') ? ['bad',40,'You are allergic to fragrance.'] :
+        has('type','Sensitive') ? ['warn',15,'Fragrance is the most common trigger for sensitive skin.'] : null },
+    { re:/\b(linalool|limonene|geraniol|citronellol|eugenol|coumarin|cinnamal|hydroxycitronellal|citral)\b/, name:'Fragrance allergens', f:() =>
+        has('allergy','Fragrance') ? ['bad',20,'Declared fragrance allergens, a problem with your fragrance allergy.'] :
+        has('type','Sensitive') ? ['warn',8,'Known fragrance allergens; patch-test first.'] : null },
+    { re:/(lavandula|citrus|mentha|eucalyptus|melaleuca|tea tree|rosmarinus|essential)[^,]*oil/, name:'Essential oils', f:() =>
+        has('allergy','Essential oils') ? ['bad',30,'Contains essential oils you react to.'] :
+        has('type','Sensitive') ? ['warn',10,'Essential oils can irritate sensitive skin.'] : null },
+    { re:/\b(alcohol denat|sd alcohol|ethanol)\b/, name:'Alcohol denat.', f:() =>
+        has('pref','Alcohol-free') ? ['bad',20,'You prefer alcohol-free products.'] :
+        (has('type','Dry') || has('type','Sensitive')) ? ['warn',12,'Drying alcohol can weaken a delicate skin barrier.'] : null },
+    { re:/(isopropyl myristate|isopropyl palmitate|cocos nucifera|coconut oil|myristyl myristate|acetylated lanolin|algae extract)/, name:'Pore-clogging emollient', f:() =>
+        has('pref','Non-comedogenic') || has('type','Acne-prone') ? ['bad',25,'Highly comedogenic: can clog pores and cause breakouts.'] :
+        (has('type','Oily') || has('type','Combination')) ? ['warn',12,'Can clog pores in your T-zone.'] : null },
+    { re:/\blanolin\b/, name:'Lanolin', f:() => has('allergy','Lanolin') ? ['bad',35,'You are allergic to lanolin.'] : null },
+    { re:/\b(methyl|ethyl|propyl|butyl)paraben\b/, name:'Parabens', f:() => has('allergy','Parabens') ? ['bad',25,'You avoid parabens.'] : null },
+    { re:/(methylchloroisothiazolinone|methylisothiazolinone)/, name:'MIT preservative', f:() =>
+        has('allergy','MIT preservatives') ? ['bad',40,'You are allergic to isothiazolinones.'] : ['warn',15,'Strong contact allergen; not allowed in EU leave-on products.'] },
+    { re:/(cera alba|beeswax|carmine|ci 75470|\blanolin\b|collagen|keratin|snail)/, name:'Animal-derived', f:() => has('pref','Vegan') ? ['bad',20,'Animal-derived ingredient, not vegan.'] : null },
+    { re:/\bniacinamide\b/, name:'Niacinamide', f:() => ['good',0,(has('type','Oily')||has('type','Combination')||has('type','Acne-prone')) ? 'Balances oil and refines pores.' : 'Evens skin tone and strengthens the barrier.'] },
+    { re:/(sodium hyaluronate|hyaluronic acid)/, name:'Hyaluronic acid', f:() => ['good',0,'Deep hydration without heaviness.'] },
+    { re:/\bceramide/, name:'Ceramides', f:() => ['good',0,'Repairs the skin barrier, ideal for sensitive skin.'] },
+    { re:/(panthenol|allantoin|bisabolol|centella)/, name:'Soothing actives', f:() => ['good',0,'Calms redness and irritation.'] },
+    { re:/(zinc oxide|titanium dioxide)/, name:'Mineral filters', f:() => ['good',0,'Gentle mineral UV protection.'] },
+    { re:/\bsqualane\b/, name:'Squalane', f:() => ['good',0,'Lightweight and non-comedogenic.'] },
+    { re:/\bglycerin\b/, name:'Glycerin', f:() => ['good',0,'Draws moisture into the skin.'] },
+    { re:/\bretinol\b/, name:'Retinol', f:() => has('type','Sensitive') ? ['warn',10,'Effective but can irritate sensitive skin; start slowly.'] : ['good',0,'Smooths fine lines.'] },
+    { re:/\bsalicylic acid\b/, name:'Salicylic acid', f:() => has('type','Dry') ? ['warn',8,'Can be drying for dry skin.'] : ['good',0,'Unclogs pores.'] }
+  ];
+  function analyseCos(text){
+    const t = text.toLowerCase(), out = [];
+    COS.forEach(r => { if (r.re.test(t)) { const res = r.f(); if (res) out.push({ k:res[0], w:res[1], name:r.name, why:res[2] }); } });
+    return { out, extra:'shade' };
+  }
+
+  /* ---- fabric rules ---- */
+  const FIB = [
+    { re:/(organic cotton|bio cotton|organick[áa] bavlna)/, id:'ocotton', name:'Organic cotton', nat:1, veg:1, br:1, eco:1 },
+    { re:/(cotton|bavln|baumwolle|coton)/, id:'cotton', name:'Cotton', nat:1, veg:1, br:1 },
+    { re:/(linen|flax|ľan|\blan\b|leinen)/, id:'linen', name:'Linen', nat:1, veg:1, br:1, eco:1, care:'Creases easily, needs ironing.' },
+    { re:/(silk|hodv[áa]b|seide)/, id:'silk', name:'Silk', nat:1, veg:0, br:1, care:'Delicate: hand wash or dry clean.' },
+    { re:/(merino)/, id:'merino', name:'Merino wool', nat:1, veg:0, warm:1, wool:1, soft:1, care:'Wool wash only.' },
+    { re:/(cashmere|ka[šs]m[íi]r|alpaca|mohair|angora)/, id:'cash', name:'Cashmere / fine hair', nat:1, veg:0, warm:1, wool:1, soft:1, care:'Hand wash, dry flat.' },
+    { re:/(wool|vlna|wolle|laine)/, id:'wool', name:'Wool', nat:1, veg:0, warm:1, wool:1, care:'Wool wash only.' },
+    { re:/(lyocell|tencel)/, id:'lyocell', name:'Lyocell (Tencel)', nat:0.5, veg:1, br:1, eco:1, gentle:1 },
+    { re:/(modal)/, id:'modal', name:'Modal', nat:0.5, veg:1, br:1, gentle:1 },
+    { re:/(viscose|rayon|visk[óo]za)/, id:'visc', name:'Viscose', nat:0.5, veg:1, br:1, care:'Can shrink; wash cool.' },
+    { re:/(recycled polyester|rpet)/, id:'rpes', name:'Recycled polyester', syn:1, veg:1, eco:1, easy:1 },
+    { re:/(polyester|\bpes\b)/, id:'pes', name:'Polyester', syn:1, veg:1, easy:1 },
+    { re:/(polyamide|nylon|\bpa\b)/, id:'pa', name:'Polyamide', syn:1, veg:1, easy:1 },
+    { re:/(acrylic|akryl|acryl)/, id:'acr', name:'Acrylic', syn:1, veg:1, pill:1 },
+    { re:/(elastane|spandex|lycra|elast[aá]n)/, id:'ea', name:'Elastane', syn:1, veg:1, stretch:1 },
+    { re:/(leather|ko[žz]a|leder)/, id:'lea', name:'Leather', nat:1, veg:0, care:'Professional cleaning.' },
+    { re:/(latex|natural rubber|kau[čc]uk)/, id:'latex', name:'Natural rubber / latex', veg:1, latex:1 }
+  ];
+  function parseFabric(text){
+    const parts = text.split(/[,;\n\/+]|\band\b|\ba\b/i).map(s => s.trim()).filter(Boolean);
+    const found = [];
+    parts.forEach(p => {
+      const lp = p.toLowerCase();
+      const fib = FIB.find(f => f.re.test(lp)); if (!fib) return;
+      const m = lp.match(/(\d{1,3}(?:[.,]\d+)?)\s*%/);
+      found.push({ ...fib, pct: m ? parseFloat(m[1].replace(',','.')) : null });
+    });
+    const known = found.filter(f => f.pct != null).reduce((a,f) => a + f.pct, 0);
+    const unknown = found.filter(f => f.pct == null);
+    unknown.forEach(f => f.pct = unknown.length ? Math.max(0, (100 - known)) / unknown.length : 0);
+    const merged = [];
+    found.forEach(f => { const e = merged.find(x => x.id === f.id); e ? e.pct += f.pct : merged.push(f); });
+    return merged.sort((a,b) => b.pct - a.pct);
+  }
+  function analyseFab(text){
+    const F = parseFabric(text), P = prof.fab, out = [];
+    const add = (k,w,name,why) => out.push({ k, w, name, why });
+    const syn = F.filter(f => f.syn && !f.stretch).reduce((a,f) => a + f.pct, 0);
+    const br = F.filter(f => f.br).reduce((a,f) => a + f.pct, 0);
+    F.forEach(f => {
+      const p = Math.round(f.pct) + '% ' + f.name;
+      if (f.wool && P.allergy.has('Wool')) add('bad', 40, p, 'You react to wool' + (f.soft ? ', even fine fibres can trigger it.' : '.'));
+      else if (f.wool && !f.soft && (P.type.has('Sensitive skin') || P.type.has('Eczema'))) add('warn', 15, p, 'Coarser wool can itch on sensitive skin; wear a layer underneath.');
+      if (f.latex && P.allergy.has('Latex')) add('bad', 45, p, 'Contains natural rubber, you are allergic to latex.');
+      if (!f.veg && P.pref.has('Vegan')) add('bad', 25, p, 'Animal fibre, not vegan.');
+      if (f.gentle && (P.type.has('Sensitive skin') || P.type.has('Eczema'))) add('good', 0, p, 'Smooth fibre, very gentle on sensitive skin.');
+      if (f.id === 'cotton' || f.id === 'ocotton') add('good', 0, p, 'Soft and breathable' + (f.eco ? ', grown without synthetic pesticides.' : '.'));
+      if (f.id === 'linen') add('good', 0, p, 'Cools and wicks moisture; one of the most sustainable fibres.');
+      if (f.id === 'silk') add('good', 0, p, 'Breathable and temperature-regulating.');
+      if (f.warm && P.type.has('I feel cold')) add('good', 0, p, 'Keeps you warm even when damp.');
+      if (f.pill) add('warn', 10, p, 'Pills quickly and holds odour; looks worn after a few washes.');
+      if (f.stretch) f.pct <= 6 ? add('good', 0, p, 'A little stretch for comfort and shape retention.') : add('warn', 6, p, 'High stretch content lowers breathability.');
+      if (f.syn && !f.eco && P.pref.has('Sustainable') && !f.stretch) add('warn', 10, p, 'Virgin synthetic made from oil; sheds microplastics when washed.');
+      if (f.eco && P.pref.has('Sustainable')) add('good', 0, p, 'A responsible fibre choice.');
+      if (f.care && P.pref.has('Easy care')) add('warn', 6, p, f.care);
+    });
+    if (syn >= 50 && P.type.has('I sweat a lot')) add('bad', 30, Math.round(syn) + '% synthetic', 'Traps heat and sweat; you will feel clammy and it will smell sooner.');
+    else if (syn >= 50 && (P.type.has('Sensitive skin') || P.type.has('Eczema'))) add('warn', 15, Math.round(syn) + '% synthetic', 'Low breathability can irritate sensitive skin.');
+    if (syn > 30 && P.pref.has('Natural fibres')) add('warn', 12, Math.round(syn) + '% synthetic', 'More synthetic than you prefer.');
+    if (br >= 70 && P.type.has('I sweat a lot')) add('good', 0, Math.round(br) + '% breathable fibres', 'Lets your skin breathe, great for you.');
+    if (syn >= 50 && P.pref.has('Easy care')) add('good', 0, 'Easy care', 'Machine washable, hardly creases.');
+    return { out, fibres:F };
+  }
+
+  const FCOL = { cotton:'#E9E1D3', ocotton:'#D9CDB8', linen:'#CDBF9F', silk:'#E6D6E6', merino:'#B9A28A', cash:'#A68D78', wool:'#8F7864', lyocell:'#9FB3A8', modal:'#B5C4BC', visc:'#C7B9D6', rpes:'#8FA2BE', pes:'#6F7C99', pa:'#5E6478', acr:'#7D5BA6', ea:'#2B203B', lea:'#6B4A33', latex:'#C9A24B' };
+
+  function analyse(silent){
+    const text = $('#inci').value.trim();
+    if (!text) { toast(mode === 'cos' ? '<b>Paste ingredients</b> or scan a label first' : '<b>Type the composition</b> or scan a label first'); return; }
+    const box = $('#verdict');
+    if (mode === 'fab' && !parseFabric(text).length) { toast('<b>No fibres recognised.</b> Try e.g. 80% cotton, 20% polyester'); return; }
+    const res = mode === 'cos' ? analyseCos(text) : analyseFab(text);
+    const bad = res.out.filter(o => o.k === 'bad'), warn = res.out.filter(o => o.k === 'warn'), good = res.out.filter(o => o.k === 'good');
+    let score = 100 - [...bad, ...warn].reduce((a,o) => a + o.w, 0) + Math.min(good.length * 3, 12);
+    score = Math.max(5, Math.min(98, Math.round(score)));
+    if (bad.length) score = Math.min(score, 45);
+    const cls = bad.length ? 'v-bad' : score < 75 ? 'v-mid' : 'v-good';
+    const label = bad.length ? 'Not suitable for you' : score < 75 ? 'Suitable with caution' : 'Suitable for you';
+    const subj = mode === 'cos' ? 'your skin' : 'your body';
+    const li = (o, icon, c) => `<li class="r"><span class="ic ${c}">${icon}</span><span><b>${o.name}</b> <span class="t">— ${o.why}</span></span></li>`;
+    let html = `<div class="vhead"><div class="vbadge">${score}<small>/ 100</small></div><div><p class="kicker">${lastName || (mode === 'cos' ? 'Your product' : 'Your garment')}</p><h3 style="margin-top:6px">${label}</h3><p class="small" style="margin-top:4px">${bad.length ? bad.length + (mode === 'cos' ? ' ingredient' : ' point') + (bad.length > 1 ? 's conflict' : ' conflicts') + ' with ' + subj : warn.length ? warn.length + ' thing' + (warn.length > 1 ? 's' : '') + ' to watch' : 'Nothing conflicts with ' + subj}</p></div></div>`;
+    if (mode === 'fab' && res.fibres.length) {
+      html += `<div class="comp" aria-hidden="true">${res.fibres.map(f => `<i style="width:${f.pct}%;background:${FCOL[f.id]}"></i>`).join('')}</div>
+               <div class="legend">${res.fibres.map(f => `<span><i style="background:${FCOL[f.id]}"></i>${Math.round(f.pct)}% ${f.name}</span>`).join('')}</div>`;
+    }
+    html += '<ul class="vlist">';
+    if (bad.length) html += '<li class="hd">Why not</li>' + bad.map(o => li(o, '✕', 'bad')).join('');
+    if (warn.length) html += '<li class="hd">Watch out</li>' + warn.map(o => li(o, '!', 'warn')).join('');
+    if (good.length) html += '<li class="hd">Good for you</li>' + good.map(o => li(o, '✓', 'ok')).join('');
+    if (!res.out.length) html += '<li class="hd">Result</li><li class="r"><span class="ic ok">✓</span><span>No ingredients conflict with your profile.</span></li>';
+    html += '</ul>';
+    if (mode === 'cos') html += `<div class="shade"><span class="chips"><i style="background:#EAD3C6"></i><i style="background:#E0C3B2"></i><i style="background:#D3B19C"></i></span><span>For foundations, pick a <b>cool or neutral</b> shade (C / N). Your Soft Summer undertone looks grey in warm Y shades.</span></div>`;
+    html += `<p class="note">AURA compares the label with your profile. It is guidance, not a medical diagnosis. With a known allergy, always patch-test or ask a dermatologist.</p>`;
+    box.className = 'card verdict ' + cls; box.innerHTML = html;
+    void box.offsetWidth; box.classList.add('show');
+    if (!silent) setTimeout(() => $('#v-scan').scrollTo({ top: box.offsetTop - 70, behavior:'smooth' }), 80);
+  }
+  $('#analyse').addEventListener('click', () => {
+    const b = $('#analyse'), html = b.innerHTML;
+    b.disabled = true; b.innerHTML = '<span class="spin"></span><span>Reading the label…</span>';
+    $('#scanner').classList.add('busy');
+    setTimeout(() => { b.disabled = false; b.innerHTML = html; $('#scanner').classList.remove('busy'); analyse(); }, 900);
+  });
+  $('#inci').addEventListener('input', () => { lastName = ''; });
+  $$('[data-sample]').forEach(b => b.addEventListener('click', () => {
+    const s = SAMPLES[mode][+b.dataset.sample];
+    $('#inci').value = s.text; lastName = s.name; analyse();
+  }));
+  let simIdx = 0;
+  bindUpload($('#scanner'), $('#scanFile'), src => {
+    $('#scanImg').src = src; $('#scanner').classList.add('has', 'busy');
+    $('#scanCap').textContent = 'Reading the label…';
+    setTimeout(() => {
+      const s = SAMPLES[mode][simIdx++ % 2];
+      $('#inci').value = s.text; lastName = s.name;
+      $('#scanner').classList.remove('busy'); $('#scanCap').textContent = 'Label read';
+      analyse();
+      toast('<b>Prototype:</b> label reading is simulated. Edit the text for a real check');
+    }, 1500);
+  });
+  renderProfile();
+
+  /* ---------- profile ---------- */
+  const spark = $('#spark'), sv = [30,55,40,70,48,85,62,90,58,76,95,68];
+  sv.forEach(() => spark.appendChild(document.createElement('i')));
+  function runStats(){
+    $$('[data-n]').forEach(el => { const end = +el.dataset.n; tween(1200, p => el.textContent = Math.round(end * p)); });
+    $$('#spark i').forEach((i, k) => { i.style.transition = 'none'; i.style.height = '0'; void i.offsetWidth; i.style.transition = `height 1s cubic-bezier(.2,.8,.2,1) ${k * 40}ms`; i.style.height = sv[k] + '%'; });
+  }
+})();
+</script>
+</body>
+</html>
