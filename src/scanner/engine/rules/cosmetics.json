@@ -1,0 +1,133 @@
+{
+  "$comment": "Cosmetics (INCI) rules. Ported 1:1 from prototype/index.html (COS). Each rule: regex tested on the lower-cased ingredient list; outcomes are checked top to bottom and the first one whose `when` matches wins (no `when` = always). `when` is any-of profile tokens. No outcome = the rule adds nothing.",
+  "groups": {
+    "type": ["Dry", "Oily", "Combination", "Sensitive", "Acne-prone", "Mature"],
+    "allergy": ["Fragrance", "Essential oils", "Lanolin", "Parabens", "MIT preservatives"],
+    "pref": ["Vegan", "Non-comedogenic", "Alcohol-free"]
+  },
+  "rules": [
+    {
+      "id": "parfum",
+      "pattern": "\\b(parfum|fragrance|aroma)\\b",
+      "outcomes": [
+        { "when": ["allergy:Fragrance"], "kind": "bad", "weight": 40, "reason": "fragranceAllergy" },
+        { "when": ["type:Sensitive"], "kind": "warn", "weight": 15, "reason": "fragranceSensitive" }
+      ]
+    },
+    {
+      "id": "fragranceAllergens",
+      "pattern": "\\b(linalool|limonene|geraniol|citronellol|eugenol|coumarin|cinnamal|hydroxycitronellal|citral)\\b",
+      "outcomes": [
+        { "when": ["allergy:Fragrance"], "kind": "bad", "weight": 20, "reason": "allergensAllergy" },
+        { "when": ["type:Sensitive"], "kind": "warn", "weight": 8, "reason": "allergensSensitive" }
+      ]
+    },
+    {
+      "id": "essentialOils",
+      "pattern": "(lavandula|citrus|mentha|eucalyptus|melaleuca|tea tree|rosmarinus|essential)[^,]*oil",
+      "outcomes": [
+        { "when": ["allergy:Essential oils"], "kind": "bad", "weight": 30, "reason": "essentialOilsAllergy" },
+        { "when": ["type:Sensitive"], "kind": "warn", "weight": 10, "reason": "essentialOilsSensitive" }
+      ]
+    },
+    {
+      "id": "alcohol",
+      "pattern": "\\b(alcohol denat|sd alcohol|ethanol)\\b",
+      "outcomes": [
+        { "when": ["pref:Alcohol-free"], "kind": "bad", "weight": 20, "reason": "alcoholPref" },
+        { "when": ["type:Dry", "type:Sensitive"], "kind": "warn", "weight": 12, "reason": "alcoholDrying" }
+      ]
+    },
+    {
+      "id": "comedogenic",
+      "pattern": "(isopropyl myristate|isopropyl palmitate|cocos nucifera|coconut oil|myristyl myristate|acetylated lanolin|algae extract)",
+      "outcomes": [
+        { "when": ["pref:Non-comedogenic", "type:Acne-prone"], "kind": "bad", "weight": 25, "reason": "comedogenicBad" },
+        { "when": ["type:Oily", "type:Combination"], "kind": "warn", "weight": 12, "reason": "comedogenicWarn" }
+      ]
+    },
+    {
+      "id": "lanolin",
+      "pattern": "\\blanolin\\b",
+      "outcomes": [
+        { "when": ["allergy:Lanolin"], "kind": "bad", "weight": 35, "reason": "lanolinAllergy" }
+      ]
+    },
+    {
+      "id": "parabens",
+      "pattern": "\\b(methyl|ethyl|propyl|butyl)paraben\\b",
+      "outcomes": [
+        { "when": ["allergy:Parabens"], "kind": "bad", "weight": 25, "reason": "parabensAllergy" }
+      ]
+    },
+    {
+      "id": "mit",
+      "pattern": "(methylchloroisothiazolinone|methylisothiazolinone)",
+      "outcomes": [
+        { "when": ["allergy:MIT preservatives"], "kind": "bad", "weight": 40, "reason": "mitAllergy" },
+        { "kind": "warn", "weight": 15, "reason": "mitAlways" }
+      ]
+    },
+    {
+      "id": "animal",
+      "pattern": "(cera alba|beeswax|carmine|ci 75470|\\blanolin\\b|collagen|keratin|snail)",
+      "outcomes": [
+        { "when": ["pref:Vegan"], "kind": "bad", "weight": 20, "reason": "animalVegan" }
+      ]
+    },
+    {
+      "id": "niacinamide",
+      "pattern": "\\bniacinamide\\b",
+      "outcomes": [
+        { "when": ["type:Oily", "type:Combination", "type:Acne-prone"], "kind": "good", "weight": 0, "reason": "niacinamideOily" },
+        { "kind": "good", "weight": 0, "reason": "niacinamide" }
+      ]
+    },
+    {
+      "id": "hyaluronic",
+      "pattern": "(sodium hyaluronate|hyaluronic acid)",
+      "outcomes": [{ "kind": "good", "weight": 0, "reason": "hyaluronic" }]
+    },
+    {
+      "id": "ceramides",
+      "pattern": "\\bceramide",
+      "outcomes": [{ "kind": "good", "weight": 0, "reason": "ceramides" }]
+    },
+    {
+      "id": "soothing",
+      "pattern": "(panthenol|allantoin|bisabolol|centella)",
+      "outcomes": [{ "kind": "good", "weight": 0, "reason": "soothing" }]
+    },
+    {
+      "id": "mineralFilters",
+      "pattern": "(zinc oxide|titanium dioxide)",
+      "outcomes": [{ "kind": "good", "weight": 0, "reason": "mineralFilters" }]
+    },
+    {
+      "id": "squalane",
+      "pattern": "\\bsqualane\\b",
+      "outcomes": [{ "kind": "good", "weight": 0, "reason": "squalane" }]
+    },
+    {
+      "id": "glycerin",
+      "pattern": "\\bglycerin\\b",
+      "outcomes": [{ "kind": "good", "weight": 0, "reason": "glycerin" }]
+    },
+    {
+      "id": "retinol",
+      "pattern": "\\bretinol\\b",
+      "outcomes": [
+        { "when": ["type:Sensitive"], "kind": "warn", "weight": 10, "reason": "retinolSensitive" },
+        { "kind": "good", "weight": 0, "reason": "retinol" }
+      ]
+    },
+    {
+      "id": "salicylic",
+      "pattern": "\\bsalicylic acid\\b",
+      "outcomes": [
+        { "when": ["type:Dry"], "kind": "warn", "weight": 8, "reason": "salicylicDry" },
+        { "kind": "good", "weight": 0, "reason": "salicylic" }
+      ]
+    }
+  ]
+}
