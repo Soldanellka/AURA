@@ -1,0 +1,20 @@
+/** Composition bar colours per fibre (prototype FCOL). */
+export const FIBRE_COLORS: Record<string, string> = {
+  cotton: '#E9E1D3',
+  ocotton: '#D9CDB8',
+  linen: '#CDBF9F',
+  silk: '#E6D6E6',
+  merino: '#B9A28A',
+  cash: '#A68D78',
+  wool: '#8F7864',
+  lyocell: '#9FB3A8',
+  modal: '#B5C4BC',
+  visc: '#C7B9D6',
+  rpes: '#8FA2BE',
+  pes: '#6F7C99',
+  pa: '#5E6478',
+  acr: '#7D5BA6',
+  ea: '#2B203B',
+  lea: '#6B4A33',
+  latex: '#C9A24B',
+};
