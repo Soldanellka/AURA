@@ -48,6 +48,9 @@ export function AuthScreen() {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
 
+  // Opened from Profile or the scanner there is a screen to return to; opened by URL there is not.
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/profile'));
+
   const submit = async () => {
     setError(null);
     setInfo(null);
@@ -61,12 +64,12 @@ export function AuthScreen() {
       setMode('signIn');
       return setInfo(t('auth.confirm', { email: email.trim() }));
     }
-    router.back();
+    close();
   };
 
   return (
     <Screen>
-      <Pressable accessibilityRole="button" onPress={() => router.back()} style={s.back}>
+      <Pressable accessibilityRole="button" onPress={close} style={s.back}>
         <Chevron dir="left" color={colors.primary} />
         <Text style={s.backText}>{t('auth.back')}</Text>
       </Pressable>

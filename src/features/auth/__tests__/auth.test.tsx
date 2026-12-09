@@ -13,7 +13,7 @@ import { AuthProvider } from '../AuthContext';
 import { AuthScreen, authErrorKey } from '../AuthScreen';
 
 const mockBack = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ navigate: jest.fn(), back: mockBack }), useIsFocused: () => true }));
+jest.mock('expo-router', () => ({ useRouter: () => ({ navigate: jest.fn(), back: mockBack, canGoBack: () => true, replace: jest.fn() }), useIsFocused: () => true }));
 
 const i18n = initI18n('en');
 const metrics = { frame: { x: 0, y: 0, width: 375, height: 812 }, insets: { top: 0, left: 0, right: 0, bottom: 0 } };
