@@ -47,12 +47,78 @@
     "Sport": "Šport"
   },
   "looks": {
-    "Court": { "title": "Pokojná autorita", "why": "Saké na mieru zapnuté v páse pôsobí vážne a neskryje tvoju postavu.", "pieces": ["Tmavomodrý kostým na mieru", "Slonovinový hodvábny top", "Perlové náušnice", "Klasické lodičky"], "hair": "Nízky uhladený drdol", "makeup": "Jemne ružové pery, upravené obočie" },
-    "Work": { "title": "Tichý luxus", "why": "Vysoký pás a opasok zvýraznia tvoj pás. Prašná modrá je čisté Soft Summer.", "pieces": ["Hodvábna košeľa, prašná modrá", "Nohavice s vysokým pásom", "Béžový trenčkot s opaskom", "Kožené mokasíny"], "hair": "Jemné fúkanie, pútec nabok", "makeup": "Fialovoružové pery, sivohnedá linka" },
-    "Meeting": { "title": "Uhladená ľahkosť", "why": "Jemný pletený sveter zastrčený do puzdrovej sukne sleduje líniu presýpacích hodín.", "pieces": ["Fialovoružový jemný sveter", "Bridlicová puzdrová sukňa", "Pevná kabelka", "Špicaté balerínky"], "hair": "Nízky chvost", "makeup": "Bobuľový tint, ľahká maskara" },
-    "Theatre": { "title": "Zamatový večer", "why": "Zavinovací strih je stvorený pre tvoj pás. Tmavá slivková žiari na chladnej pleti.", "pieces": ["Zamatové zavinovacie midi šaty", "Dlhý vlnený kabát", "Strieborné visiace náušnice", "Nízke podpätky"], "hair": "Voľné vlny", "makeup": "Slivkové pery, dymové sivé oči" },
-    "Date": { "title": "Jemná romantika", "why": "Hodváb strihaný našikmo kopíruje krivky, výstrih do V rámuje tvár.", "pieces": ["Ružové saténové šaty na ramienka", "Krátky kašmírový kardigan", "Jemná strieborná retiazka", "Remienkové sandále"], "hair": "Polovičný drdol, jemné kučery", "makeup": "Ružová lícenka, lesklé pery" },
-    "Sport": { "title": "Plynulý pohyb", "why": "Krátke vrstvy končia v páse, nie na bokoch, takže nohy pôsobia dlhšie.", "pieces": ["Slivkový športový top", "Tvarujúce legíny", "Krátka bunda na zips", "Biele tenisky"], "hair": "Vysoký chvost", "makeup": "Tónovaný SPF krém, balzam na pery" }
+    "Court": {
+      "title": "Pokojná autorita",
+      "why": "Saké na mieru zapnuté v páse pôsobí vážne a neskryje tvoju postavu.",
+      "pieces": [
+        "Tmavomodrý kostým na mieru",
+        "Slonovinový hodvábny top",
+        "Perlové náušnice",
+        "Klasické lodičky"
+      ],
+      "hair": "Nízky uhladený drdol",
+      "makeup": "Jemne ružové pery, upravené obočie"
+    },
+    "Work": {
+      "title": "Tichý luxus",
+      "why": "Vysoký pás a opasok zvýraznia tvoj pás. Prašná modrá je čisté Soft Summer.",
+      "pieces": [
+        "Hodvábna košeľa, prašná modrá",
+        "Nohavice s vysokým pásom",
+        "Béžový trenčkot s opaskom",
+        "Kožené mokasíny"
+      ],
+      "hair": "Jemné fúkanie, pútec nabok",
+      "makeup": "Fialovoružové pery, sivohnedá linka"
+    },
+    "Meeting": {
+      "title": "Uhladená ľahkosť",
+      "why": "Jemný pletený sveter zastrčený do puzdrovej sukne sleduje líniu presýpacích hodín.",
+      "pieces": [
+        "Fialovoružový jemný sveter",
+        "Bridlicová puzdrová sukňa",
+        "Pevná kabelka",
+        "Špicaté balerínky"
+      ],
+      "hair": "Nízky chvost",
+      "makeup": "Bobuľový tint, ľahká maskara"
+    },
+    "Theatre": {
+      "title": "Zamatový večer",
+      "why": "Zavinovací strih je stvorený pre tvoj pás. Tmavá slivková žiari na chladnej pleti.",
+      "pieces": [
+        "Zamatové zavinovacie midi šaty",
+        "Dlhý vlnený kabát",
+        "Strieborné visiace náušnice",
+        "Nízke podpätky"
+      ],
+      "hair": "Voľné vlny",
+      "makeup": "Slivkové pery, dymové sivé oči"
+    },
+    "Date": {
+      "title": "Jemná romantika",
+      "why": "Hodváb strihaný našikmo kopíruje krivky, výstrih do V rámuje tvár.",
+      "pieces": [
+        "Ružové saténové šaty na ramienka",
+        "Krátky kašmírový kardigan",
+        "Jemná strieborná retiazka",
+        "Remienkové sandále"
+      ],
+      "hair": "Polovičný drdol, jemné kučery",
+      "makeup": "Ružová lícenka, lesklé pery"
+    },
+    "Sport": {
+      "title": "Plynulý pohyb",
+      "why": "Krátke vrstvy končia v páse, nie na bokoch, takže nohy pôsobia dlhšie.",
+      "pieces": [
+        "Slivkový športový top",
+        "Tvarujúce legíny",
+        "Krátka bunda na zips",
+        "Biele tenisky"
+      ],
+      "hair": "Vysoký chvost",
+      "makeup": "Tónovaný SPF krém, balzam na pery"
+    }
   },
   "tryOn": {
     "kicker": "AI Try-On",
@@ -65,9 +131,16 @@
     "item": "Zavinovacie midi šaty",
     "headline": "Krásne ti pristanú",
     "sub": "Porovnané s tvojím Aura profilom",
-    "good": ["Sedí tvojmu farebnému typu", "Vylepší tvoje proporcie", "Hodí sa k tvojej postave"],
+    "good": [
+      "Sedí tvojmu farebnému typu",
+      "Vylepší tvoje proporcie",
+      "Hodí sa k tvojej postave"
+    ],
     "notes": "Poznámky stylistky",
-    "warn": ["Ešte lepšie v tmavomodrej", "Vyhni sa oversize verzii"],
+    "warn": [
+      "Ešte lepšie v tmavomodrej",
+      "Vyhni sa oversize verzii"
+    ],
     "generate": "Vygenerovať AI náhľad",
     "soon": "AI Try-On pribudne v míľniku M6"
   },
@@ -79,7 +152,11 @@
     "season1": "Soft",
     "season2": "Summer",
     "seasonText": "Chladný podtón, jemný kontrast, popolavohnedé vlasy. Tlmené, prašné tóny dodajú pleti oddýchnutý a žiarivý vzhľad.",
-    "chips": ["Chladný podtón", "Nízky kontrast", "Tlmené"],
+    "chips": [
+      "Chladný podtón",
+      "Nízky kontrast",
+      "Tlmené"
+    ],
     "bodyShape": "Typ postavy",
     "bodyShapeValue": "Presýpacie hodiny",
     "bodyShapeText": "Vyvážené ramená a boky, výrazný pás, ktorý stojí za to ukázať.",
@@ -98,12 +175,25 @@
     "avoidKicker": "Pri tvári sa vyhni",
     "avoidText": "Oranžová, horčicová, ťavia, čistá čierna",
     "bestCuts": "Tvoje strihy",
-    "cuts": ["Zavinovacie šaty", "Výstrih do V", "Nohavice s vysokým pásom", "Kabáty s opaskom", "Puzdrové sukne", "Priliehavé jemné úplety", "Hodváb strihaný našikmo"],
+    "cuts": [
+      "Zavinovacie šaty",
+      "Výstrih do V",
+      "Nohavice s vysokým pásom",
+      "Kabáty s opaskom",
+      "Puzdrové sukne",
+      "Priliehavé jemné úplety",
+      "Hodváb strihaný našikmo"
+    ],
     "dnaKicker": "Tvoje módne DNA",
     "dna1": "Ticho sebavedomá,",
     "dna2": "jemne ženská.",
     "dnaCode": "DNA kód",
-    "styles": { "classic": "Klasický", "minimal": "Minimalistický", "romantic": "Romantický", "bold": "Výrazný" },
+    "styles": {
+      "classic": "Klasický",
+      "minimal": "Minimalistický",
+      "romantic": "Romantický",
+      "bold": "Výrazný"
+    },
     "beauty": "Make-up a účes",
     "undertone": "Podtón",
     "undertoneValue": "Chladný",
@@ -114,14 +204,38 @@
     "hairCuts": "Strihy k tvaru tváre",
     "hairCutsValue": "Dlhé vrstvy, jemná ofina do strán, lob po plecia",
     "shades": {
-      "plum": { "name": "Slivková", "tip": "Večerné šaty, zamat, pletené kúsky" },
-      "dustyBlue": { "name": "Prašná modrá", "tip": "Košele a blúzky blízko tváre" },
-      "mauve": { "name": "Fialovoružová", "tip": "Jemné úplety a hodvábne šatky" },
-      "navyInk": { "name": "Atramentová", "tip": "Tvoja čierna: kostýmy, kabáty, nohavice" },
-      "roseSmoke": { "name": "Dymová ružová", "tip": "Rande, rúž, jemné šaty" },
-      "lavenderGrey": { "name": "Levanduľovo sivá", "tip": "Elegantné každodenné základy" },
-      "sageMist": { "name": "Šalviová", "tip": "Víkendové vrstvy, ľan" },
-      "softIvory": { "name": "Jemná slonovina", "tip": "Namiesto žiarivo bielej" }
+      "plum": {
+        "name": "Slivková",
+        "tip": "Večerné šaty, zamat, pletené kúsky"
+      },
+      "dustyBlue": {
+        "name": "Prašná modrá",
+        "tip": "Košele a blúzky blízko tváre"
+      },
+      "mauve": {
+        "name": "Fialovoružová",
+        "tip": "Jemné úplety a hodvábne šatky"
+      },
+      "navyInk": {
+        "name": "Atramentová",
+        "tip": "Tvoja čierna: kostýmy, kabáty, nohavice"
+      },
+      "roseSmoke": {
+        "name": "Dymová ružová",
+        "tip": "Rande, rúž, jemné šaty"
+      },
+      "lavenderGrey": {
+        "name": "Levanduľovo sivá",
+        "tip": "Elegantné každodenné základy"
+      },
+      "sageMist": {
+        "name": "Šalviová",
+        "tip": "Víkendové vrstvy, ľan"
+      },
+      "softIvory": {
+        "name": "Jemná slonovina",
+        "tip": "Namiesto žiarivo bielej"
+      }
     }
   },
   "wardrobe": {
@@ -130,8 +244,21 @@
     "title2": "šatník.",
     "count": "Kúsky: {{count}} · možné outfity: {{outfits}}",
     "categoryA11y": "Kategória",
-    "cats": { "All": "Všetko", "Jackets": "Bundy", "Shoes": "Topánky", "Dresses": "Šaty", "Pants": "Nohavice", "Accessories": "Doplnky" },
-    "kind": { "Jackets": "Bunda", "Shoes": "Topánky", "Dresses": "Šaty", "Pants": "Nohavice", "Accessories": "Doplnok" },
+    "cats": {
+      "All": "Všetko",
+      "Jackets": "Bundy",
+      "Shoes": "Topánky",
+      "Dresses": "Šaty",
+      "Pants": "Nohavice",
+      "Accessories": "Doplnky"
+    },
+    "kind": {
+      "Jackets": "Bunda",
+      "Shoes": "Topánky",
+      "Dresses": "Šaty",
+      "Pants": "Nohavice",
+      "Accessories": "Doplnok"
+    },
     "worn": "Nosené {{count}}×",
     "unusedShort": "Nenosené",
     "unused90": "Nenosené 90 dní",
@@ -160,44 +287,107 @@
     "privacy": "Súkromie · export a zmazanie dát",
     "language": "Jazyk",
     "languageValue": "Slovenčina",
-    "colors": { "plum": "Slivková", "dustyBlue": "Prašná modrá", "mauve": "Fialovoružová", "champagne": "Šampanská" }
+    "colors": {
+      "plum": "Slivková",
+      "dustyBlue": "Prašná modrá",
+      "mauve": "Fialovoružová",
+      "champagne": "Šampanská"
+    }
   },
   "scanner": {
     "kicker": "Beauty Scanner",
     "title1": "Nie pre každú pleť.",
     "title2": "Pre tvoju.",
     "modeA11y": "Typ skenera",
-    "modes": { "cosmetics": "Kozmetika", "fabrics": "Látky" },
-    "profileTitle": { "cosmetics": "Profil mojej pleti", "fabrics": "Môj profil tela a látok" },
+    "modes": {
+      "cosmetics": "Kozmetika",
+      "fabrics": "Látky"
+    },
+    "profileTitle": {
+      "cosmetics": "Profil mojej pleti",
+      "fabrics": "Môj profil tela a látok"
+    },
     "tapToEdit": "Ťuknutím uprav",
     "groups": {
-      "cosmetics": { "type": "Typ pleti", "allergy": "Alergie a citlivosť", "pref": "Preferencie" },
-      "fabrics": { "type": "Telo a pokožka", "allergy": "Alergie", "pref": "Preferencie" }
+      "cosmetics": {
+        "type": "Typ pleti",
+        "allergy": "Alergie a citlivosť",
+        "pref": "Preferencie"
+      },
+      "fabrics": {
+        "type": "Telo a pokožka",
+        "allergy": "Alergie",
+        "pref": "Preferencie"
+      }
     },
     "options": {
-      "Dry": "Suchá", "Oily": "Mastná", "Combination": "Zmiešaná", "Sensitive": "Citlivá", "Acne-prone": "Sklon k akné", "Mature": "Zrelá",
-      "Fragrance": "Parfumácia", "Essential oils": "Esenciálne oleje", "Lanolin": "Lanolín", "Parabens": "Parabény", "MIT preservatives": "Konzervanty MIT",
-      "Vegan": "Vegan", "Non-comedogenic": "Nekomedogénne", "Alcohol-free": "Bez alkoholu",
-      "Sensitive skin": "Citlivá pokožka", "Eczema": "Ekzém", "I sweat a lot": "Veľa sa potím", "I feel cold": "Som zimomravá",
-      "Wool": "Vlna", "Latex": "Latex",
-      "Natural fibres": "Prírodné vlákna", "Sustainable": "Udržateľnosť", "Easy care": "Ľahká údržba"
+      "Dry": "Suchá",
+      "Oily": "Mastná",
+      "Combination": "Zmiešaná",
+      "Sensitive": "Citlivá",
+      "Acne-prone": "Sklon k akné",
+      "Mature": "Zrelá",
+      "Fragrance": "Parfumácia",
+      "Essential oils": "Esenciálne oleje",
+      "Lanolin": "Lanolín",
+      "Parabens": "Parabény",
+      "MIT preservatives": "Konzervanty MIT",
+      "Vegan": "Vegan",
+      "Non-comedogenic": "Nekomedogénne",
+      "Alcohol-free": "Bez alkoholu",
+      "Sensitive skin": "Citlivá pokožka",
+      "Eczema": "Ekzém",
+      "I sweat a lot": "Veľa sa potím",
+      "I feel cold": "Som zimomravá",
+      "Wool": "Vlna",
+      "Latex": "Latex",
+      "Natural fibres": "Prírodné vlákna",
+      "Sustainable": "Udržateľnosť",
+      "Easy care": "Ľahká údržba"
     },
-    "scanCaption": { "cosmetics": "Naskenuj zloženie", "fabrics": "Naskenuj štítok" },
+    "scanCaption": {
+      "cosmetics": "Naskenuj zloženie",
+      "fabrics": "Naskenuj štítok"
+    },
     "scanSub": "Fotka štítku alebo obrázok produktu z internetu",
     "scanA11y": "Naskenovať zloženie alebo nahrať obrázok produktu",
     "scanSoon": "Skenovanie štítkov pribudne v míľniku M3. Zatiaľ vlož text nižšie",
-    "or": { "cosmetics": "alebo vlož zoznam zložiek", "fabrics": "alebo napíš zloženie látky" },
-    "inputA11y": { "cosmetics": "Zoznam zložiek", "fabrics": "Zloženie látky" },
-    "placeholder": { "cosmetics": "Aqua, Glycerin, Niacinamide, Parfum…", "fabrics": "napr. 65 % polyester, 35 % bavlna" },
+    "or": {
+      "cosmetics": "alebo vlož zoznam zložiek",
+      "fabrics": "alebo napíš zloženie látky"
+    },
+    "inputA11y": {
+      "cosmetics": "Zoznam zložiek",
+      "fabrics": "Zloženie látky"
+    },
+    "placeholder": {
+      "cosmetics": "Aqua, Glycerin, Niacinamide, Parfum…",
+      "fabrics": "napr. 65 % polyester, 35 % bavlna"
+    },
     "sample": "Ukážka: {{name}}",
     "samples": {
-      "cosmetics": ["Luminous Skin Foundation", "Mineral Skin Tint SPF 30"],
-      "fabrics": ["Oversize pletený sveter", "Voľná košeľa"]
+      "cosmetics": [
+        "Luminous Skin Foundation",
+        "Mineral Skin Tint SPF 30"
+      ],
+      "fabrics": [
+        "Oversize pletený sveter",
+        "Voľná košeľa"
+      ]
     },
-    "analyse": { "cosmetics": "Analyzovať pre moju pleť", "fabrics": "Analyzovať pre moje telo" },
-    "emptyInput": { "cosmetics": "Najprv vlož zložky alebo naskenuj štítok", "fabrics": "Najprv napíš zloženie alebo naskenuj štítok" },
+    "analyse": {
+      "cosmetics": "Analyzovať pre moju pleť",
+      "fabrics": "Analyzovať pre moje telo"
+    },
+    "emptyInput": {
+      "cosmetics": "Najprv vlož zložky alebo naskenuj štítok",
+      "fabrics": "Najprv napíš zloženie alebo naskenuj štítok"
+    },
     "noFibres": "Nerozpoznala som žiadne vlákna. Skús napr. 80 % bavlna, 20 % polyester",
-    "product": { "cosmetics": "Tvoj produkt", "fabrics": "Tvoj kúsok" },
+    "product": {
+      "cosmetics": "Tvoj produkt",
+      "fabrics": "Tvoj kúsok"
+    },
     "verdict": {
       "unsuitable": "Nevhodné pre teba",
       "caution": "Vhodné s opatrnosťou",
@@ -220,12 +410,29 @@
       "noneCosmetics": "Nič nie je v rozpore s tvojou pleťou",
       "noneFabrics": "Nič nie je v rozpore s tvojím telom"
     },
-    "sections": { "bad": "Prečo nie", "warn": "Pozor na", "good": "Dobré pre teba", "none": "Výsledok" },
+    "sections": {
+      "bad": "Prečo nie",
+      "warn": "Pozor na",
+      "good": "Dobré pre teba",
+      "none": "Výsledok"
+    },
     "noConflicts": "Žiadna zložka nie je v rozpore s tvojím profilom.",
     "shade": {
-      "cool": { "pre": "Pri make-upe vyber ", "bold": "chladný alebo neutrálny", "post": " odtieň (C / N). Pri tvojom podtóne Soft Summer pôsobia teplé žlté odtiene sivo." },
-      "neutral": { "pre": "Pri make-upe vyber ", "bold": "neutrálny", "post": " odtieň (N). Veľmi teplé alebo veľmi ružové odtiene na tebe nebudú pôsobiť prirodzene." },
-      "warm": { "pre": "Pri make-upe vyber ", "bold": "teplý alebo neutrálny", "post": " odtieň (W / N). Chladné ružové odtiene na tebe budú pôsobiť popolavo." }
+      "cool": {
+        "pre": "Pri make-upe vyber ",
+        "bold": "chladný alebo neutrálny",
+        "post": " odtieň (C / N). Pri tvojom podtóne Soft Summer pôsobia teplé žlté odtiene sivo."
+      },
+      "neutral": {
+        "pre": "Pri make-upe vyber ",
+        "bold": "neutrálny",
+        "post": " odtieň (N). Veľmi teplé alebo veľmi ružové odtiene na tebe nebudú pôsobiť prirodzene."
+      },
+      "warm": {
+        "pre": "Pri make-upe vyber ",
+        "bold": "teplý alebo neutrálny",
+        "post": " odtieň (W / N). Chladné ružové odtiene na tebe budú pôsobiť popolavo."
+      }
     },
     "note": "AURA porovnáva štítok s tvojím profilom. Je to odporúčanie, nie lekárska diagnóza. Ak máš známu alergiu, vždy si produkt najprv vyskúšaj na malej ploche alebo sa poraď s dermatológom.",
     "fibreLabel": "{{pct}} % {{name}}",
@@ -338,5 +545,56 @@
         "easyCare": "Dá sa prať v práčke, takmer sa nekrčí."
       }
     }
+  },
+  "auth": {
+    "kicker": "Účet",
+    "back": "Späť",
+    "why": "Profil pleti a látok aj tvoje skeny budeš mať na každom zariadení.",
+    "signIn": {
+      "title1": "Vitaj",
+      "title2": "späť.",
+      "cta": "Prihlásiť sa",
+      "switch": "Si tu nová? Vytvor si účet"
+    },
+    "signUp": {
+      "title1": "Vytvor si",
+      "title2": "účet.",
+      "cta": "Vytvoriť účet",
+      "switch": "Už máš účet? Prihlás sa"
+    },
+    "email": "E-mail",
+    "password": "Heslo",
+    "confirm": "Ešte krok: na {{email}} sme poslali potvrdzovací odkaz. Otvor ho a potom sa tu prihlás.",
+    "unavailable": "Účty v tejto verzii nie sú nastavené. Skener funguje aj offline.",
+    "privacy": "Tvoje dáta sú uložené v EÚ a vidíš ich iba ty. V Profile ich môžeš exportovať alebo zmazať.",
+    "errors": {
+      "email": "Zadaj platnú e-mailovú adresu.",
+      "password_one": "Heslo musí mať aspoň {{count}} znak.",
+      "password_few": "Heslo musí mať aspoň {{count}} znaky.",
+      "password_many": "Heslo musí mať aspoň {{count}} znaku.",
+      "password_other": "Heslo musí mať aspoň {{count}} znakov.",
+      "invalidCredentials": "E-mail alebo heslo nie je správne.",
+      "notConfirmed": "Najprv potvrď e-mail: otvor odkaz, ktorý sme ti poslali.",
+      "exists": "Účet s týmto e-mailom už existuje. Prihlás sa.",
+      "weakPassword": "Zvoľ silnejšie heslo.",
+      "rateLimit": "Priveľa pokusov. Skús to o pár minút.",
+      "generic": "Niečo sa nepodarilo. Skús to znova."
+    }
+  },
+  "account": {
+    "signIn": "Prihlásiť sa alebo vytvoriť účet",
+    "signedInAs": "Účet: {{email}}",
+    "signOut": "Odhlásiť sa"
+  },
+  "history": {
+    "title": "Posledné skeny",
+    "empty": "Tu sa zobrazia tvoje uložené skeny.",
+    "saved": "Uložené do histórie",
+    "saving": "Ukladám…",
+    "saveFailed": "Sken sa nepodarilo uložiť. Skontroluj pripojenie.",
+    "signInToSave": "Prihlás sa a skeny aj profil sa ti uložia",
+    "synced": "Profil je uložený v tvojom účte",
+    "syncError": "Profil sa nepodarilo synchronizovať",
+    "untitled": "Bez názvu"
   }
 }

@@ -47,12 +47,78 @@
     "Sport": "Sport"
   },
   "looks": {
-    "Court": { "title": "Composed authority", "why": "A tailored jacket closed at the waist reads serious without hiding your shape.", "pieces": ["Navy tailored suit", "Ivory silk shell", "Pearl studs", "Classic pumps"], "hair": "Low sleek bun", "makeup": "Soft rose lip, groomed brows" },
-    "Work": { "title": "Quiet luxury", "why": "High waist and a belt define your waist. Dusty blue is pure Soft Summer.", "pieces": ["Silk shirt, dusty blue", "High-waist trousers", "Stone belted trench", "Leather loafers"], "hair": "Soft blow-dry, side part", "makeup": "Mauve lip, taupe liner" },
-    "Meeting": { "title": "Polished ease", "why": "A fine knit tucked into a pencil skirt follows your hourglass line.", "pieces": ["Mauve fine-knit sweater", "Slate pencil skirt", "Structured tote", "Pointed flats"], "hair": "Low ponytail", "makeup": "Berry tint, light mascara" },
-    "Theatre": { "title": "Velvet evening", "why": "A wrap cut is made for your waist. Deep plum glows on cool skin.", "pieces": ["Velvet wrap midi", "Long wool coat", "Silver drop earrings", "Kitten heels"], "hair": "Loose waves", "makeup": "Plum lip, smoky grey eyes" },
-    "Date": { "title": "Soft romance", "why": "Bias-cut silk skims your curves; the V-neck frames your face.", "pieces": ["Rose satin slip dress", "Cropped cashmere cardigan", "Fine silver chain", "Strappy sandals"], "hair": "Half-up, soft curls", "makeup": "Rose blush, glossy lip" },
-    "Sport": { "title": "Studio flow", "why": "Cropped layers end at the waist, not the hips, so legs look longer.", "pieces": ["Plum performance top", "Sculpt leggings", "Cropped zip jacket", "White trainers"], "hair": "High ponytail", "makeup": "Tinted SPF, lip balm" }
+    "Court": {
+      "title": "Composed authority",
+      "why": "A tailored jacket closed at the waist reads serious without hiding your shape.",
+      "pieces": [
+        "Navy tailored suit",
+        "Ivory silk shell",
+        "Pearl studs",
+        "Classic pumps"
+      ],
+      "hair": "Low sleek bun",
+      "makeup": "Soft rose lip, groomed brows"
+    },
+    "Work": {
+      "title": "Quiet luxury",
+      "why": "High waist and a belt define your waist. Dusty blue is pure Soft Summer.",
+      "pieces": [
+        "Silk shirt, dusty blue",
+        "High-waist trousers",
+        "Stone belted trench",
+        "Leather loafers"
+      ],
+      "hair": "Soft blow-dry, side part",
+      "makeup": "Mauve lip, taupe liner"
+    },
+    "Meeting": {
+      "title": "Polished ease",
+      "why": "A fine knit tucked into a pencil skirt follows your hourglass line.",
+      "pieces": [
+        "Mauve fine-knit sweater",
+        "Slate pencil skirt",
+        "Structured tote",
+        "Pointed flats"
+      ],
+      "hair": "Low ponytail",
+      "makeup": "Berry tint, light mascara"
+    },
+    "Theatre": {
+      "title": "Velvet evening",
+      "why": "A wrap cut is made for your waist. Deep plum glows on cool skin.",
+      "pieces": [
+        "Velvet wrap midi",
+        "Long wool coat",
+        "Silver drop earrings",
+        "Kitten heels"
+      ],
+      "hair": "Loose waves",
+      "makeup": "Plum lip, smoky grey eyes"
+    },
+    "Date": {
+      "title": "Soft romance",
+      "why": "Bias-cut silk skims your curves; the V-neck frames your face.",
+      "pieces": [
+        "Rose satin slip dress",
+        "Cropped cashmere cardigan",
+        "Fine silver chain",
+        "Strappy sandals"
+      ],
+      "hair": "Half-up, soft curls",
+      "makeup": "Rose blush, glossy lip"
+    },
+    "Sport": {
+      "title": "Studio flow",
+      "why": "Cropped layers end at the waist, not the hips, so legs look longer.",
+      "pieces": [
+        "Plum performance top",
+        "Sculpt leggings",
+        "Cropped zip jacket",
+        "White trainers"
+      ],
+      "hair": "High ponytail",
+      "makeup": "Tinted SPF, lip balm"
+    }
   },
   "tryOn": {
     "kicker": "AI Try-On",
@@ -65,9 +131,16 @@
     "item": "Wrap midi dress",
     "headline": "A beautiful match for you",
     "sub": "Analysed against your Aura profile",
-    "good": ["Matches your color season", "Improves your proportions", "Works for your body shape"],
+    "good": [
+      "Matches your color season",
+      "Improves your proportions",
+      "Works for your body shape"
+    ],
     "notes": "Stylist notes",
-    "warn": ["Even better in navy blue", "Avoid the oversized version"],
+    "warn": [
+      "Even better in navy blue",
+      "Avoid the oversized version"
+    ],
     "generate": "Generate AI Preview",
     "soon": "AI try-on arrives in milestone M6"
   },
@@ -79,7 +152,11 @@
     "season1": "Soft",
     "season2": "Summer",
     "seasonText": "Cool undertone, gentle contrast, ash-brown hair. Muted, dusty tones make your skin look rested and luminous.",
-    "chips": ["Cool undertone", "Low contrast", "Muted"],
+    "chips": [
+      "Cool undertone",
+      "Low contrast",
+      "Muted"
+    ],
     "bodyShape": "Body shape",
     "bodyShapeValue": "Hourglass",
     "bodyShapeText": "Balanced shoulders and hips, a defined waist worth showing.",
@@ -95,12 +172,25 @@
     "avoidKicker": "Avoid near your face",
     "avoidText": "Orange, mustard, camel, pure black",
     "bestCuts": "Best cuts",
-    "cuts": ["Wrap dresses", "V-necklines", "High-waist trousers", "Belted coats", "Pencil skirts", "Fitted fine knits", "Bias-cut silk"],
+    "cuts": [
+      "Wrap dresses",
+      "V-necklines",
+      "High-waist trousers",
+      "Belted coats",
+      "Pencil skirts",
+      "Fitted fine knits",
+      "Bias-cut silk"
+    ],
     "dnaKicker": "Your Fashion DNA",
     "dna1": "Quietly confident,",
     "dna2": "softly feminine.",
     "dnaCode": "DNA code",
-    "styles": { "classic": "Classic", "minimal": "Minimal", "romantic": "Romantic", "bold": "Bold" },
+    "styles": {
+      "classic": "Classic",
+      "minimal": "Minimal",
+      "romantic": "Romantic",
+      "bold": "Bold"
+    },
     "beauty": "Make-up & hair",
     "undertone": "Undertone",
     "undertoneValue": "Cool",
@@ -111,14 +201,38 @@
     "hairCuts": "Haircuts for your face",
     "hairCutsValue": "Long layers, soft curtain bangs, shoulder-length lob",
     "shades": {
-      "plum": { "name": "Plum", "tip": "Evening dresses, velvet, knitwear" },
-      "dustyBlue": { "name": "Dusty Blue", "tip": "Shirts and blouses close to the face" },
-      "mauve": { "name": "Mauve", "tip": "Fine knits and silk scarves" },
-      "navyInk": { "name": "Navy Ink", "tip": "Your black: suits, coats, trousers" },
-      "roseSmoke": { "name": "Rose Smoke", "tip": "Dates, lipstick, soft dresses" },
-      "lavenderGrey": { "name": "Lavender Grey", "tip": "Elegant everyday basics" },
-      "sageMist": { "name": "Sage Mist", "tip": "Weekend layers, linen" },
-      "softIvory": { "name": "Soft Ivory", "tip": "Instead of bright white" }
+      "plum": {
+        "name": "Plum",
+        "tip": "Evening dresses, velvet, knitwear"
+      },
+      "dustyBlue": {
+        "name": "Dusty Blue",
+        "tip": "Shirts and blouses close to the face"
+      },
+      "mauve": {
+        "name": "Mauve",
+        "tip": "Fine knits and silk scarves"
+      },
+      "navyInk": {
+        "name": "Navy Ink",
+        "tip": "Your black: suits, coats, trousers"
+      },
+      "roseSmoke": {
+        "name": "Rose Smoke",
+        "tip": "Dates, lipstick, soft dresses"
+      },
+      "lavenderGrey": {
+        "name": "Lavender Grey",
+        "tip": "Elegant everyday basics"
+      },
+      "sageMist": {
+        "name": "Sage Mist",
+        "tip": "Weekend layers, linen"
+      },
+      "softIvory": {
+        "name": "Soft Ivory",
+        "tip": "Instead of bright white"
+      }
     }
   },
   "wardrobe": {
@@ -127,8 +241,21 @@
     "title2": "closet.",
     "count": "{{count}} pieces · {{outfits}} outfits possible",
     "categoryA11y": "Category",
-    "cats": { "All": "All", "Jackets": "Jackets", "Shoes": "Shoes", "Dresses": "Dresses", "Pants": "Pants", "Accessories": "Accessories" },
-    "kind": { "Jackets": "Jacket", "Shoes": "Shoe", "Dresses": "Dress", "Pants": "Trousers", "Accessories": "Accessory" },
+    "cats": {
+      "All": "All",
+      "Jackets": "Jackets",
+      "Shoes": "Shoes",
+      "Dresses": "Dresses",
+      "Pants": "Pants",
+      "Accessories": "Accessories"
+    },
+    "kind": {
+      "Jackets": "Jacket",
+      "Shoes": "Shoe",
+      "Dresses": "Dress",
+      "Pants": "Trousers",
+      "Accessories": "Accessory"
+    },
     "worn": "Worn {{count}}×",
     "unusedShort": "Unused",
     "unused90": "Unused 90 days",
@@ -157,44 +284,107 @@
     "privacy": "Privacy · export & delete my data",
     "language": "Language",
     "languageValue": "English",
-    "colors": { "plum": "Plum", "dustyBlue": "Dusty Blue", "mauve": "Mauve", "champagne": "Champagne" }
+    "colors": {
+      "plum": "Plum",
+      "dustyBlue": "Dusty Blue",
+      "mauve": "Mauve",
+      "champagne": "Champagne"
+    }
   },
   "scanner": {
     "kicker": "Beauty Scanner",
     "title1": "Not for every skin.",
     "title2": "For yours.",
     "modeA11y": "Scanner type",
-    "modes": { "cosmetics": "Cosmetics", "fabrics": "Fabrics" },
-    "profileTitle": { "cosmetics": "My skin profile", "fabrics": "My body & fabric profile" },
+    "modes": {
+      "cosmetics": "Cosmetics",
+      "fabrics": "Fabrics"
+    },
+    "profileTitle": {
+      "cosmetics": "My skin profile",
+      "fabrics": "My body & fabric profile"
+    },
     "tapToEdit": "Tap to edit",
     "groups": {
-      "cosmetics": { "type": "Skin type", "allergy": "Allergies & sensitivities", "pref": "Preferences" },
-      "fabrics": { "type": "Body & skin", "allergy": "Allergies", "pref": "Preferences" }
+      "cosmetics": {
+        "type": "Skin type",
+        "allergy": "Allergies & sensitivities",
+        "pref": "Preferences"
+      },
+      "fabrics": {
+        "type": "Body & skin",
+        "allergy": "Allergies",
+        "pref": "Preferences"
+      }
     },
     "options": {
-      "Dry": "Dry", "Oily": "Oily", "Combination": "Combination", "Sensitive": "Sensitive", "Acne-prone": "Acne-prone", "Mature": "Mature",
-      "Fragrance": "Fragrance", "Essential oils": "Essential oils", "Lanolin": "Lanolin", "Parabens": "Parabens", "MIT preservatives": "MIT preservatives",
-      "Vegan": "Vegan", "Non-comedogenic": "Non-comedogenic", "Alcohol-free": "Alcohol-free",
-      "Sensitive skin": "Sensitive skin", "Eczema": "Eczema", "I sweat a lot": "I sweat a lot", "I feel cold": "I feel cold",
-      "Wool": "Wool", "Latex": "Latex",
-      "Natural fibres": "Natural fibres", "Sustainable": "Sustainable", "Easy care": "Easy care"
+      "Dry": "Dry",
+      "Oily": "Oily",
+      "Combination": "Combination",
+      "Sensitive": "Sensitive",
+      "Acne-prone": "Acne-prone",
+      "Mature": "Mature",
+      "Fragrance": "Fragrance",
+      "Essential oils": "Essential oils",
+      "Lanolin": "Lanolin",
+      "Parabens": "Parabens",
+      "MIT preservatives": "MIT preservatives",
+      "Vegan": "Vegan",
+      "Non-comedogenic": "Non-comedogenic",
+      "Alcohol-free": "Alcohol-free",
+      "Sensitive skin": "Sensitive skin",
+      "Eczema": "Eczema",
+      "I sweat a lot": "I sweat a lot",
+      "I feel cold": "I feel cold",
+      "Wool": "Wool",
+      "Latex": "Latex",
+      "Natural fibres": "Natural fibres",
+      "Sustainable": "Sustainable",
+      "Easy care": "Easy care"
     },
-    "scanCaption": { "cosmetics": "Scan the ingredients", "fabrics": "Scan the care label" },
+    "scanCaption": {
+      "cosmetics": "Scan the ingredients",
+      "fabrics": "Scan the care label"
+    },
     "scanSub": "Photo of the label or a product image from the internet",
     "scanA11y": "Scan ingredients or upload product image",
     "scanSoon": "Label scanning arrives in milestone M3. Paste the text below for now",
-    "or": { "cosmetics": "or paste the ingredient list", "fabrics": "or type the fabric composition" },
-    "inputA11y": { "cosmetics": "Ingredient list", "fabrics": "Fabric composition" },
-    "placeholder": { "cosmetics": "Aqua, Glycerin, Niacinamide, Parfum…", "fabrics": "e.g. 65% Polyester, 35% Cotton" },
+    "or": {
+      "cosmetics": "or paste the ingredient list",
+      "fabrics": "or type the fabric composition"
+    },
+    "inputA11y": {
+      "cosmetics": "Ingredient list",
+      "fabrics": "Fabric composition"
+    },
+    "placeholder": {
+      "cosmetics": "Aqua, Glycerin, Niacinamide, Parfum…",
+      "fabrics": "e.g. 65% Polyester, 35% Cotton"
+    },
     "sample": "Sample: {{name}}",
     "samples": {
-      "cosmetics": ["Luminous Skin Foundation", "Mineral Skin Tint SPF 30"],
-      "fabrics": ["Oversize knit sweater", "Relaxed shirt"]
+      "cosmetics": [
+        "Luminous Skin Foundation",
+        "Mineral Skin Tint SPF 30"
+      ],
+      "fabrics": [
+        "Oversize knit sweater",
+        "Relaxed shirt"
+      ]
     },
-    "analyse": { "cosmetics": "Analyse for my skin", "fabrics": "Analyse for my body" },
-    "emptyInput": { "cosmetics": "Paste ingredients or scan a label first", "fabrics": "Type the composition or scan a label first" },
+    "analyse": {
+      "cosmetics": "Analyse for my skin",
+      "fabrics": "Analyse for my body"
+    },
+    "emptyInput": {
+      "cosmetics": "Paste ingredients or scan a label first",
+      "fabrics": "Type the composition or scan a label first"
+    },
     "noFibres": "No fibres recognised. Try e.g. 80% cotton, 20% polyester",
-    "product": { "cosmetics": "Your product", "fabrics": "Your garment" },
+    "product": {
+      "cosmetics": "Your product",
+      "fabrics": "Your garment"
+    },
     "verdict": {
       "unsuitable": "Not suitable for you",
       "caution": "Suitable with caution",
@@ -211,12 +401,29 @@
       "noneCosmetics": "Nothing conflicts with your skin",
       "noneFabrics": "Nothing conflicts with your body"
     },
-    "sections": { "bad": "Why not", "warn": "Watch out", "good": "Good for you", "none": "Result" },
+    "sections": {
+      "bad": "Why not",
+      "warn": "Watch out",
+      "good": "Good for you",
+      "none": "Result"
+    },
     "noConflicts": "No ingredients conflict with your profile.",
     "shade": {
-      "cool": { "pre": "For foundations, pick a ", "bold": "cool or neutral", "post": " shade (C / N). Your Soft Summer undertone looks grey in warm Y shades." },
-      "neutral": { "pre": "For foundations, pick a ", "bold": "neutral", "post": " shade (N). Very warm or very pink shades will look off on you." },
-      "warm": { "pre": "For foundations, pick a ", "bold": "warm or neutral", "post": " shade (W / N). Pink-based cool shades will look ashy on you." }
+      "cool": {
+        "pre": "For foundations, pick a ",
+        "bold": "cool or neutral",
+        "post": " shade (C / N). Your Soft Summer undertone looks grey in warm Y shades."
+      },
+      "neutral": {
+        "pre": "For foundations, pick a ",
+        "bold": "neutral",
+        "post": " shade (N). Very warm or very pink shades will look off on you."
+      },
+      "warm": {
+        "pre": "For foundations, pick a ",
+        "bold": "warm or neutral",
+        "post": " shade (W / N). Pink-based cool shades will look ashy on you."
+      }
     },
     "note": "AURA compares the label with your profile. It is guidance, not a medical diagnosis. With a known allergy, always patch-test or ask a dermatologist.",
     "fibreLabel": "{{pct}}% {{name}}",
@@ -329,5 +536,54 @@
         "easyCare": "Machine washable, hardly creases."
       }
     }
+  },
+  "auth": {
+    "kicker": "Account",
+    "back": "Back",
+    "why": "Keep your skin and fabric profile and your scans on every device.",
+    "signIn": {
+      "title1": "Welcome",
+      "title2": "back.",
+      "cta": "Sign in",
+      "switch": "New to AURA? Create an account"
+    },
+    "signUp": {
+      "title1": "Create your",
+      "title2": "account.",
+      "cta": "Create account",
+      "switch": "Already have an account? Sign in"
+    },
+    "email": "E-mail",
+    "password": "Password",
+    "confirm": "Almost there: we sent a confirmation link to {{email}}. Open it, then sign in here.",
+    "unavailable": "Accounts are not set up in this build. The scanner still works offline.",
+    "privacy": "Your data is stored in the EU and only you can see it. You can export or delete it in Profile.",
+    "errors": {
+      "email": "Enter a valid e-mail address.",
+      "password_one": "The password needs at least {{count}} character.",
+      "password_other": "The password needs at least {{count}} characters.",
+      "invalidCredentials": "E-mail or password is not right.",
+      "notConfirmed": "Confirm your e-mail first: open the link we sent you.",
+      "exists": "An account with this e-mail already exists. Sign in instead.",
+      "weakPassword": "Choose a stronger password.",
+      "rateLimit": "Too many attempts. Try again in a few minutes.",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "account": {
+    "signIn": "Sign in or create account",
+    "signedInAs": "Signed in as {{email}}",
+    "signOut": "Sign out"
+  },
+  "history": {
+    "title": "Recent scans",
+    "empty": "Your saved scans will appear here.",
+    "saved": "Saved to your history",
+    "saving": "Saving…",
+    "saveFailed": "Could not save this scan. Check your connection.",
+    "signInToSave": "Sign in to keep your scans and profile",
+    "synced": "Profile saved to your account",
+    "syncError": "Profile could not be synced",
+    "untitled": "Untitled"
   }
 }

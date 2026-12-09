@@ -32,6 +32,8 @@ Používateľka vidí oblečenie na sebe, nie na modelke, a dozvie sa, či jej v
 ## Štruktúra (Expo SDK 58)
 - `src/app/` – routy Expo Router (SDK 58 má routy v `src/app`, nie v `app/`). Beauty Scanner je `src/app/(tabs)/scanner.tsx`, podstránka Home bez vlastného tabu.
 - `src/scanner/engine/` – engine skenera, pravidlá v `rules/*.json`, testy v `__tests__/`. Test `parity.test.ts` spúšťa pôvodný kód skenera z `prototype/index.html` a porovnáva výsledky. Prototyp preto nemazať a jeho skener meniť len spolu s enginom.
+- `src/lib/supabase/` – klient (publishable kľúč z `.env`), `repo.ts` (čítanie/zápis), `database.types.ts` (vygenerované, po zmene schémy pregenerovať). Bez `.env` je `supabase` null a aplikácia beží offline.
+- `supabase/migrations/` – SQL migrácie. Názov súboru = verzia v databáze (`supabase migration list`), aby `supabase db push` nespúšťal hotové migrácie znova.
 - `src/design/` – tokeny a základné komponenty, `src/features/<feature>/` – obrazovky, `src/lib/i18n/` – `en.json`, `sk.json`.
 
 ## Súvisiaci projekt

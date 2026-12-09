@@ -4,6 +4,7 @@ import { I18nextProvider } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@/design/Toast';
+import { AuthProvider } from '@/features/auth/AuthContext';
 import { initI18n } from '@/lib/i18n';
 
 import { ScannerProfileProvider } from '../ScannerProfileContext';
@@ -18,9 +19,11 @@ function Providers({ children }: { children: ReactNode }) {
   return (
     <I18nextProvider i18n={i18n}>
       <SafeAreaProvider initialMetrics={metrics}>
-        <ScannerProfileProvider>
-          <ToastProvider>{children}</ToastProvider>
-        </ScannerProfileProvider>
+        <AuthProvider client={null}>
+          <ScannerProfileProvider>
+            <ToastProvider>{children}</ToastProvider>
+          </ScannerProfileProvider>
+        </AuthProvider>
       </SafeAreaProvider>
     </I18nextProvider>
   );

@@ -13,11 +13,14 @@ import { Screen } from '@/design/Screen';
 import { Display, Kicker, Label, Small, Title } from '@/design/Text';
 import { useToast } from '@/design/Toast';
 import { colors, fonts, radius, shadow } from '@/design/tokens';
+import { useAuth } from '@/features/auth/AuthContext';
 import { DEMO_UNDERTONE } from '@/features/demo';
 import { analyse, parseFabric, PROFILE_OPTIONS, type Mode, type ProfileGroup, type ScanResult } from '@/scanner/engine';
 
+import { RecentScans } from './RecentScans';
 import { useScannerProfiles } from './ScannerProfileContext';
 import { SAMPLE_TEXTS } from './samples';
+import { useScanHistory } from './useScanHistory';
 import { VerdictCard } from './VerdictCard';
 
 const MODES: Mode[] = ['cosmetics', 'fabrics'];
@@ -54,13 +57,17 @@ export function ScannerScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const toast = useToast();
-  const { profiles, toggle } = useScannerProfiles();
+  const { profiles, toggle, sync } = useScannerProfiles();
+  const { available } = useAuth();
 
   const [mode, setMode] = useState<Mode>('cosmetics');
   const [text, setText] = useState('');
   const [sample, setSample] = useState<number | null>(null);
   /** Text the current verdict was computed for; null = no verdict shown. */
   const [analysed, setAnalysed] = useState<string | null>(null);
+  /** Product name for the shown verdict (sample name, or a saved scan's name). */
+  const [productName, setProductName] = useState<string | undefined>(undefined);
+  const history = useScanHistory(mode);
 
   // The verdict follows the profile live, like the prototype (re-analyses on every chip tap).
   const result: ScanResult | null = useMemo(
@@ -74,13 +81,21 @@ export function ScannerScreen() {
     setText('');
     setSample(null);
     setAnalysed(null);
+    setProductName(undefined);
+  };
+
+  /** Shows the verdict for a label the user chose to analyse, and saves it when signed in. */
+  const commit = (value: string, name?: string) => {
+    setAnalysed(value);
+    setProductName(name);
+    void history.save(value, analyse(mode, value, profiles[mode]), name);
   };
 
   const run = (value: string) => {
     const v = value.trim();
     if (!v) return toast(t(`scanner.emptyInput.${mode}`));
     if (mode === 'fabrics' && parseFabric(v).length === 0) return toast(t('scanner.noFibres'));
-    setAnalysed(v);
+    commit(v);
   };
 
   const sampleNames = t(`scanner.samples.${mode}`, { returnObjects: true }) as string[];
@@ -158,6 +173,7 @@ export function ScannerScreen() {
           onChangeText={(v) => {
             setText(v);
             setSample(null);
+            setProductName(undefined);
           }}
           placeholder={t(`scanner.placeholder.${mode}`)}
           placeholderTextColor={colors.muted}
@@ -172,7 +188,7 @@ export function ScannerScreen() {
               onPress={() => {
                 setText(sampleText);
                 setSample(i);
-                setAnalysed(sampleText);
+                commit(sampleText, sampleNames[i]);
               }}
               style={s.sample}
             >
@@ -183,7 +199,40 @@ export function ScannerScreen() {
         <PrimaryButton testID="analyse" label={t(`scanner.analyse.${mode}`)} onPress={() => run(text)} style={{ marginTop: 16 }} />
       </View>
 
-      {result ? <VerdictCard result={result} productName={sample !== null ? sampleNames[sample] : undefined} undertone={DEMO_UNDERTONE} /> : null}
+      {result ? <VerdictCard result={result} productName={productName ?? (sample !== null ? sampleNames[sample] : undefined)} undertone={DEMO_UNDERTONE} /> : null}
+
+      {available && (result || history.signedIn) ? (
+        <View>
+          {history.signedIn ? (
+            <Text testID="sync-status" style={[s.status, (history.status === 'error' || sync === 'error') && { color: colors.warnText }]}>
+              {history.status === 'saving'
+                ? t('history.saving')
+                : history.status === 'saved'
+                  ? t('history.saved')
+                  : history.status === 'error'
+                    ? t('history.saveFailed')
+                    : sync === 'error'
+                      ? t('history.syncError')
+                      : t('history.synced')}
+            </Text>
+          ) : (
+            <Pressable accessibilityRole="button" testID="sign-in-to-save" onPress={() => router.navigate('/auth')}>
+              <Text style={[s.status, { color: colors.secondary }]}>{t('history.signInToSave')}</Text>
+            </Pressable>
+          )}
+          {history.signedIn ? (
+            <RecentScans
+              scans={history.recent}
+              onOpen={(sc) => {
+                setText(sc.rawText);
+                setSample(null);
+                setAnalysed(sc.rawText);
+                setProductName(sc.productName ?? undefined);
+              }}
+            />
+          ) : null}
+        </View>
+      ) : null}
     </Screen>
   );
 }
@@ -236,5 +285,6 @@ const s = StyleSheet.create({
   samples: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
   sample: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 14, backgroundColor: 'rgba(125,91,166,0.08)' },
   sampleText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.secondary },
+  status: { marginTop: 14, textAlign: 'center', fontFamily: fonts.sansMedium, fontSize: 12.5, color: colors.muted },
 });
 

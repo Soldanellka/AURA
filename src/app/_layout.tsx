@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@/design/Toast';
 import { colors } from '@/design/tokens';
+import { AuthProvider } from '@/features/auth/AuthContext';
 import { ScannerProfileProvider } from '@/features/scanner/ScannerProfileContext';
 import { initI18n, pickLanguage } from '@/lib/i18n';
 
@@ -22,14 +23,17 @@ export default function RootLayout() {
   return (
     <I18nextProvider i18n={i18n}>
       <SafeAreaProvider>
-        <ScannerProfileProvider>
-          <ToastProvider>
-            <StatusBar style="dark" />
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-              <Stack.Screen name="(tabs)" />
-            </Stack>
-          </ToastProvider>
-        </ScannerProfileProvider>
+        <AuthProvider>
+          <ScannerProfileProvider>
+            <ToastProvider>
+              <StatusBar style="dark" />
+              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+                <Stack.Screen name="(tabs)" />
+                <Stack.Screen name="auth" options={{ presentation: 'modal' }} />
+              </Stack>
+            </ToastProvider>
+          </ScannerProfileProvider>
+        </AuthProvider>
       </SafeAreaProvider>
     </I18nextProvider>
   );

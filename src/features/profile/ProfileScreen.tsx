@@ -11,6 +11,7 @@ import { Chevron } from '@/design/icons';
 import { Screen } from '@/design/Screen';
 import { Kicker } from '@/design/Text';
 import { colors, ease, fonts } from '@/design/tokens';
+import { useAuth } from '@/features/auth/AuthContext';
 import { FAVOURITE_COLORS, PROFILE_STATS, SPARK } from '@/features/demo';
 import type { Language } from '@/lib/i18n';
 
@@ -47,6 +48,7 @@ function SparkBar({ h, i }: { h: number; i: number }) {
 
 export function ProfileScreen() {
   const { t, i18n } = useTranslation();
+  const { available, session, signOut } = useAuth();
   const router = useRouter();
   const lang = i18n.language as Language;
 
@@ -118,6 +120,28 @@ export function ProfileScreen() {
           </View>
         </Card>
       </View>
+
+      {available && (
+        <Card style={s.menu}>
+          {session ? (
+            <>
+              <View style={s.menuRow}>
+                <Text style={[s.menuText, { flex: 1 }]} numberOfLines={1} testID="account-email">
+                  {t('account.signedInAs', { email: session.user.email ?? '' })}
+                </Text>
+              </View>
+              <Pressable accessibilityRole="button" testID="sign-out" onPress={() => void signOut()} style={[s.menuRow, s.menuSep]}>
+                <Text style={[s.menuText, { color: colors.secondary }]}>{t('account.signOut')}</Text>
+              </Pressable>
+            </>
+          ) : (
+            <Pressable accessibilityRole="button" testID="sign-in" onPress={() => router.navigate('/auth')} style={s.menuRow}>
+              <Text style={[s.menuText, { color: colors.secondary }]}>{t('account.signIn')}</Text>
+              <Chevron />
+            </Pressable>
+          )}
+        </Card>
+      )}
 
       <Card style={s.menu}>
         {(['retake', 'subscription', 'privacy'] as const).map((k) => (

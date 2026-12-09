@@ -48,3 +48,6 @@ jest.mock('react-native-reanimated', () => {
     Easing: { bezier: curve, inOut: curve, ease: id, linear: id },
   };
 });
+
+// AsyncStorage (Supabase session storage on native) has no native module in Jest.
+jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));

@@ -10,7 +10,7 @@ import { colors, ease, motion, space, TAB_BAR_SPACE } from './tokens';
 /** Two soft, blurred colour orbs behind every screen (prototype `.orb`). */
 function Orbs() {
   return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]}>
       <Svg width={420} height={420} style={{ position: 'absolute', top: -170, right: -180 }}>
         <Defs>
           <RadialGradient id="oa" cx="50%" cy="50%" r="50%">
@@ -69,4 +69,4 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
   );
 }
 
-const s = StyleSheet.create({ root: { flex: 1, backgroundColor: colors.bg } });
+const s = StyleSheet.create({ root: { flex: 1, backgroundColor: colors.bg, overflow: 'hidden' } });
